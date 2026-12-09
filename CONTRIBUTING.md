@@ -1,6 +1,6 @@
 # Contributing to Extra Pipe
 
-Extra Pipe **2.0.1** is published on [npm](https://www.npmjs.com/package/extra-pipe), with Angular 20–22 support, 101 canonical pure standalone pipes and no package aliases. Read [the migration guide](docs/MIGRATION-2.0.md) before changing existing behavior. The [documentation and playground](https://extra-pipe.netlify.app/) demonstrate the public API.
+Extra Pipe **2.1.0** is published on [npm](https://www.npmjs.com/package/extra-pipe), with Angular 20–22 support, 113 canonical pure standalone pipes and no package aliases. Read [the migration guide](docs/MIGRATION-2.0.md) before changing existing behavior. The [documentation and playground](https://extra-pipe.netlify.app/) demonstrate the public API.
 
 ## Setup
 
@@ -23,7 +23,7 @@ Pure transformations may use `lib/internal` validation/Intl helpers, but never A
 
 ## Adding or changing a pipe
 
-1. Agree on a useful, distinct developer use case and ticket. Angular built-ins, aliases and helper functions do not count as additional canonical pipes. Inventory intentionally fails if the agreed 101-pipe scope changes without review.
+1. Agree on a useful, distinct developer use case and ticket. Angular built-ins, aliases and helper functions do not count as additional canonical pipes. Inventory intentionally fails if the agreed 113-pipe scope changes without review.
 2. Define typed readonly input/output contracts, parameter order/defaults, invalid behavior, equality/order, bounds, locale behavior and time-zone semantics before implementation. Use descriptive camelCase selectors and matching PascalCase classes. Do not introduce spelling aliases in 2.0.
 3. Implement a domain-owned pure function when it is genuinely reusable, and a thin pure standalone pipe. Locale-aware pipes use injected `LOCALE_ID` plus an explicit override. No timers, input mutation, sanitizer trust bypasses or unbounded global caches. Object traversal reads own data fields without invoking getters or following prototypes.
 4. Add independent expected-value tests, null/invalid and boundary cases, Unicode combining marks/emoji, English/French/Arabic where applicable, negative/rounding behavior, immutable inputs and typed consumer usage. Keep deliberate legacy contracts unless a separately documented change is approved. `lib/testing/immutable-test-inputs.ts` supports snapshots including Maps and Sets; snapshots must detect mutation, not simply stringify it away.
@@ -49,7 +49,7 @@ npm run check:security
 npm run check:performance
 ```
 
-Chrome must be available for library tests. Consumer CI builds clean Angular **20.0**, latest 20, 21 and 22 applications using the same packed archive, including the website's actual 101 copyable standalone components. Angular 22 also verifies a single-pipe bundle excludes unused catalog code. Website tests run with coverage; library global floors remain 90% lines/80% branches and the six new domain transformation modules have stronger 95%/90% gates. Record performance distributions and environment, not a single best run or cross-machine timing claims.
+Chrome must be available for library tests. Consumer CI builds clean Angular **20.0**, latest 20, 21 and 22 applications using the same packed archive, including the website's actual 113 copyable standalone components. Angular 22 also verifies a single-pipe bundle excludes unused catalog code. Website tests run with coverage; library global floors remain 90% lines/80% branches and the six new domain transformation modules have stronger 95%/90% gates. Record performance distributions and environment, not a single best run or cross-machine timing claims.
 
 Run `npm audit` for both lockfiles; do not force major upgrades to hide advisories. Browser review includes desktop/320 px reflow, keyboard focus, Arabic direction, copy success/failure, null/error/reset recovery, immutable add-item behavior and console/security-policy errors. Preserve theme contrast and 44 px controls. Follow [the website identity guide](docs/BRANDING.md) and run `node --test scripts/website-brand.test.mjs` when changing colors or the logo. Scores are evidence, not a WCAG certification.
 
