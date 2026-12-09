@@ -51,7 +51,7 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular/cli": "20.3.37",
+    "@angular/cli": "20.3.41",
     "@angular/compiler-cli": "20.3.35",
     "@commitlint/cli": "^20.0.0",
     "@commitlint/config-conventional": "^20.0.0",
@@ -74,7 +74,7 @@
     "prettier-plugin-organize-imports": "^4.0.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "8.71.0",
-    "@angular/build": "20.3.37"
+    "@angular/build": "20.3.41"
   },
   "engines": {
     "node": ">=24.15.0 <25.0.0"
