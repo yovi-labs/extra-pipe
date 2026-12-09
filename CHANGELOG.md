@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.1 — 2026-12-09
+
+- Update the package README for 2.1 (113 pipes, the 12 new pipes, current links). No runtime or API changes.
+
 ## 2.1.0 — 2026-12-09
 
 - Add a Ko-fi funding link (npm "Fund this package", GitHub Sponsor button, website and README) so users can support development.
