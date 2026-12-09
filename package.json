@@ -82,6 +82,7 @@
   "overrides": {
     "@angular/build": {
       "piscina": "5.3.2"
-    }
+    },
+    "tar": "^8.1.5"
   }
 }
