@@ -8,11 +8,11 @@
 
 A focused collection of standalone Angular 20–22 pipes for presentation, localization, text, and template-friendly data display. Every pipe is exported from `extra-pipe` and can be imported directly into a standalone component.
 
-## Extra Pipe 2.0.0: 100+ standalone Angular pipes
+## Extra Pipe 2.1: 100+ standalone Angular pipes
 
-**101 canonical pipes**, available on [npm as `extra-pipe@2.0.1`](https://www.npmjs.com/package/extra-pipe/v/2.0.1), with no package compatibility aliases. Explore the [live documentation and playground](https://extra-pipe.netlify.app/) for examples, recipes and API contracts. MIT licensed.
+**113 canonical pipes**, available on [npm as `extra-pipe@2.1.0`](https://www.npmjs.com/package/extra-pipe/v/2.1.0), with no package compatibility aliases. Explore the [live documentation and playground](https://extra-pipe.netlify.app/) for examples, recipes and API contracts. MIT licensed.
 
-| Addition group                | Count | Contracts and examples                           |
+| Added in 2.0                  | Count | Contracts and examples                           |
 | ----------------------------- | ----: | ------------------------------------------------ |
 | Text and content              |    12 | [Text](docs/pipes/text-toolbox.md)               |
 | Immutable collections         |    17 | [Collections](docs/pipes/collections-toolbox.md) |
@@ -21,7 +21,21 @@ A focused collection of standalone Angular 20–22 pipes for presentation, local
 | Numbers and localization      |     8 | [Numbers](docs/pipes/numbers-toolbox.md)         |
 | Explicit UTC calendars        |    10 | [Dates](docs/pipes/dates-toolbox.md)             |
 
-Each addition exports a pure standalone adapter and a reusable typed function
+### New in 2.1
+
+Twelve new pure standalone pipes, each with a typed function, tests and a live example:
+
+| Domain      | Pipes                                                                   |
+| ----------- | ----------------------------------------------------------------------- |
+| Collections | `findBy`, `someBy`, `everyBy`                                           |
+| Text        | `camelCase`, `kebabCase`, `stripHtml` (display helper, not a sanitizer) |
+| Dates       | `age`, `isToday`, `addDays` (caller-controlled reference time)          |
+| Objects     | `isEmpty`                                                               |
+| Numbers     | `zeroPad`, `signedNumber`                                               |
+
+Collection and metric pipes also accept class instances as rows, metric pipes take an optional `{ skipInvalid: true }`, and development builds log a one-time `[extra-pipe]` warning when a pipe returns an empty result. See the [changelog](CHANGELOG.md) for details.
+
+Each 2.0 addition exports a pure standalone adapter and a reusable typed function
 with the same name as its selector. Read the [shared contracts](docs/PIPE-101-CONTRACTS.md)
 for invalid values, Unicode, locale defaults, equality, bounds, rounding and UTC
 behavior. Expensive reports should be precomputed outside templates.
@@ -63,7 +77,7 @@ Standalone pipes belong in a component's `imports` array, not an NgModule's `dec
 ## Expanded pipe catalogue
 
 The first expansion added eleven APIs; the subsequent domain expansion brings the
-published catalogue to 101 canonical pipes.
+published catalogue to 113 canonical pipes.
 
 - Localization: listFormat (readable lists), formatUnit (Intl units), displayName
   (localized language/region names), dateRange and numberRange.
@@ -78,7 +92,7 @@ locale parameter. The full signatures and limitations are in
 [the initial expansion contract](docs/API-1.2.md) and [the 101 API reference](docs/API-101.md).
 The new runtime Unicode fallback is MIT licensed; Angular peers are >=20 <23.
 Explore the [live examples](https://extra-pipe.netlify.app/) or read the
-[GitHub release notes](https://github.com/yovi-labs/extra-pipe/releases/tag/2.0.1).
+[GitHub release notes](https://github.com/yovi-labs/extra-pipe/releases/tag/v2.1.0).
 
 ## New display and i18n pipes
 
@@ -104,9 +118,9 @@ removed; see the migration guide before upgrading from 1.x.
 | `camelCaseToTitleSeparatedCase` | Legacy misspelled selector; splits before uppercase letters.                           | Empty string                            |
 | `capitalize`                    | String; uppercase first character.                                                     | Empty string                            |
 | `fileSize`                      | Byte count; renders megabytes with two decimals, e.g. `1048576 → 1.00MB`.              | Empty string                            |
-| `formatDateTime`          | `Date`; optional numeric month and time flags.                                         | `String(value)`                         |
+| `formatDateTime`                | `Date`; optional numeric month and time flags.                                         | `String(value)`                         |
 | `hide`                          | String; masks all characters unless `hide` is false.                                   | Empty string                            |
-| `base64ImageUrl`                  | Raw base64 content plus MIME type: `{{ base64 \| base64ImageUrl: 'image/png' }}`.        | Empty string                            |
+| `base64ImageUrl`                | Raw base64 content plus MIME type: `{{ base64 \| base64ImageUrl: 'image/png' }}`.      | Empty string                            |
 | `includes`                      | Array and any search value, including `0`, `false`, or `null`.                         | `false` for non-arrays                  |
 | `localizedDate`                 | Valid `Date`, date string, or epoch milliseconds plus optional locale.                 | Empty string                            |
 | `numberToWords`                 | Number and supported `'en'` or `'fr'` language.                                        | Unsupported languages are not supported |
@@ -118,7 +132,7 @@ removed; see the migration guide before upgrading from 1.x.
 | `underscoreToTitle`             | String; replaces underscores with spaces.                                              | Empty string                            |
 | `upperCaseFrom`                 | String and zero-based index; uppercases the character at that index.                   | Empty string                            |
 
-All 101 pipes are pure in 2.0. Replace collection references when changing data;
+All pipes are pure. Replace collection references when changing data;
 do not expect in-place mutations to refresh pure pipes.
 
 ## Breaking 2.0 migration
@@ -157,7 +171,7 @@ cd dist/extra-pipe && npm pack --dry-run
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for domain architecture, typed playground
 adapters, adding a pipe, testing actual copyable snippets and the ticket/PR workflow.
-All 101 pipes are pure, standalone, typed and documented. See the
+All pipes are pure, standalone, typed and documented. See the
 [security boundaries](docs/SECURITY-2.0.md), [performance evidence](docs/PERFORMANCE-2.0.md)
 and [review checklist](docs/REVIEW-2.0.md). The [2.0.0 release checklist](docs/RELEASE-2.0.md)
 records versioning and verification. Publication and deployment remain separate steps.
