@@ -23,6 +23,9 @@ import {
   UpperCaseFromPipe,
   wordCount,
   wrapWords,
+  camelCase,
+  kebabCase,
+  stripHtml,
 } from 'extra-pipe';
 import type { PipeAdapter } from './json-contracts';
 import {
@@ -148,4 +151,7 @@ export const TEXT_ADAPTERS = {
   escapeRegExp: adapt(escapeRegExp, [nullable(text)], (value, _parameters, _locale) => [value]),
   graphemeCount: adapt(graphemeCount, [nullable(text)], (value, _parameters, _locale) => [value]),
   splitLines: adapt(splitLines, [nullable(text)], (value, _parameters, _locale) => [value]),
+  camelCase: adapt(camelCase, [nullable(text)], (value, _parameters, _locale) => [value]),
+  kebabCase: adapt(kebabCase, [nullable(text)], (value, _parameters, _locale) => [value]),
+  stripHtml: adapt(stripHtml, [nullable(text)], (value, _parameters, _locale) => [value]),
 } satisfies Readonly<Record<string, PipeAdapter>>;

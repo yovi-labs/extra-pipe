@@ -659,4 +659,90 @@ export const COLLECTIONS_EXAMPLES = [
     localeParameterIndex: 2,
     componentContext: "readonly items = [{name:'Sam'},{name:'Ana'}];",
   },
+  {
+    selector: 'findBy',
+    className: 'FindByPipe',
+    category: 'Collections',
+    description: 'Find the first record whose own property equals a value.',
+    example: '{{ [{"id":1,"role":"admin"},{"id":2,"role":"user"}] | findBy: "role": "user" }}',
+    output: '{"id":2,"role":"user"}',
+    contract:
+      'Find the first record whose own property equals a value. Signature: findBy(value: readonly T[] | null | undefined, key: K, expected: T[K]). See the shared 101 contracts for bounds and invalid inputs. Returns T | null. Own data fields with SameValueZero equality; missing/accessor fields read as undefined. Returns the original record, not a copy.',
+    invalid: 'null',
+    locale: 'No locale argument.',
+    pure: true,
+    status: 'preview',
+    json: true,
+    keyValue: false,
+    sample: {
+      input: [
+        {
+          id: 1,
+          role: 'admin',
+        },
+        {
+          id: 2,
+          role: 'user',
+        },
+      ],
+      parameters: ['role', 'user'],
+    },
+    parameterNames: ['key', 'expected'],
+  },
+  {
+    selector: 'someBy',
+    className: 'SomeByPipe',
+    category: 'Collections',
+    description: 'Check whether any record has an own property equal to a value.',
+    example: '{{ [{"done":false},{"done":true}] | someBy: "done": true }}',
+    output: 'true',
+    contract:
+      'Check whether any record has an own property equal to a value. Signature: someBy(value: readonly T[] | null | undefined, key: K, expected: T[K]). See the shared 101 contracts for bounds and invalid inputs. Returns boolean. Own data fields with SameValueZero equality; invalid input is false.',
+    invalid: 'false',
+    locale: 'No locale argument.',
+    pure: true,
+    status: 'preview',
+    json: false,
+    keyValue: false,
+    sample: {
+      input: [
+        {
+          done: false,
+        },
+        {
+          done: true,
+        },
+      ],
+      parameters: ['done', true],
+    },
+    parameterNames: ['key', 'expected'],
+  },
+  {
+    selector: 'everyBy',
+    className: 'EveryByPipe',
+    category: 'Collections',
+    description: 'Check whether every record has an own property equal to a value.',
+    example: '{{ [{"done":true},{"done":false}] | everyBy: "done": true }}',
+    output: 'false',
+    contract:
+      'Check whether every record has an own property equal to a value. Signature: everyBy(value: readonly T[] | null | undefined, key: K, expected: T[K]). See the shared 101 contracts for bounds and invalid inputs. Returns boolean. An empty list is true; invalid input is false so a still-loading list never reads as complete.',
+    invalid: 'false',
+    locale: 'No locale argument.',
+    pure: true,
+    status: 'preview',
+    json: false,
+    keyValue: false,
+    sample: {
+      input: [
+        {
+          done: true,
+        },
+        {
+          done: false,
+        },
+      ],
+      parameters: ['done', true],
+    },
+    parameterNames: ['key', 'expected'],
+  },
 ] as const satisfies readonly PipeExample[];

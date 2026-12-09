@@ -52,6 +52,18 @@ inputs and pure pipes require replacement references when data changes.
 [Review 2.0 migration notes](https://github.com/yovi-labs/extra-pipe/blob/develop/docs/MIGRATION-2.0.md)
 [Follow Sprint 2 delivery](https://github.com/yovi-labs/extra-pipe/milestone/1)
 
+## Empty results, diagnostics and data changes
+
+Pipes never throw on unexpected input: they return an empty result (`[]`, `""` or `null`). A `null`/`undefined` input (for example before an `async` pipe emits) is silent. Any other invalid input logs a one-time `[extra-pipe] ...` warning in development builds only; it is removed from production builds.
+
+- Collection and metric pipes read **own data fields** of plain objects and class instances. Getters and inherited members are never invoked, and `mergeBy` accepts plain objects only because it rebuilds rows.
+- Metric pipes (`sumBy`, `averageBy`, `minBy`, `maxBy`, `extentBy`, `summarizeBy`, `percentileBy`, `weightedAverageBy`) return `null` when any row has a non-finite value. Pass `{ skipInvalid: true }` as the last argument to ignore such rows instead: `items | sumBy: total : { skipInvalid: true }`.
+- All pipes are pure. Mutating an array in place (`items.push(x)`) does not re-run them; replace the reference (`items = [...items, x]`) when the data changes.
+
+## Support
+
+Extra Pipe is free and MIT licensed. If it saves you time, you can support its development on [Ko-fi](https://ko-fi.com/yovilabs). Thank you.
+
 ## License
 
 MIT

@@ -1,57 +1,76 @@
 import {
-  fieldNumbers,
   finite,
   finiteResult,
   integer,
   numbers,
+  numericRows,
+  ownValue,
+  report,
+  rows,
+  validKey,
 } from '../../internal/validation';
-import { HistogramBin, NumericSummary } from './metrics.types';
+import { HistogramBin, MetricsOptions, NumericSummary } from './metrics.types';
 
 export function sumBy<T>(
   value: readonly T[] | null | undefined,
-  key: keyof T
+  key: keyof T,
+  options?: MetricsOptions
 ): number | null {
-  const fields = fieldNumbers(value, key);
-  return fields ? finiteResult(fields.reduce((sum, n) => sum + n, 0)) : null;
+  const data = numericRows(value, key, 'sumBy', options?.skipInvalid);
+  return data ? finiteResult(data.fields.reduce((sum, n) => sum + n, 0)) : null;
 }
 export function averageBy<T>(
   value: readonly T[] | null | undefined,
-  key: keyof T
+  key: keyof T,
+  options?: MetricsOptions
 ): number | null {
-  const fields = fieldNumbers(value, key);
-  return fields?.length
-    ? finiteResult(fields.reduce((sum, n) => sum + n, 0) / fields.length)
+  const data = numericRows(value, key, 'averageBy', options?.skipInvalid);
+  return data?.fields.length
+    ? finiteResult(
+        data.fields.reduce((sum, n) => sum + n, 0) / data.fields.length
+      )
     : null;
 }
 function extreme<T>(
   value: readonly T[] | null | undefined,
   key: keyof T,
-  direction: 1 | -1
+  direction: 1 | -1,
+  owner: string,
+  options?: MetricsOptions
 ): T | null {
-  const fields = fieldNumbers(value, key);
-  if (!fields?.length || !value) return null;
+  const data = numericRows(value, key, owner, options?.skipInvalid);
+  if (!data?.fields.length) return null;
+  const { items, fields } = data;
   let index = 0;
   for (let i = 1; i < fields.length; i++)
     if (direction * fields[i] > direction * fields[index]) index = i;
-  return value[index];
+  return items[index];
 }
 export function minBy<T>(
   value: readonly T[] | null | undefined,
-  key: keyof T
+  key: keyof T,
+  options?: MetricsOptions
 ): T | null {
-  return extreme(value, key, -1);
+  return extreme(value, key, -1, 'minBy', options);
 }
 export function maxBy<T>(
   value: readonly T[] | null | undefined,
-  key: keyof T
+  key: keyof T,
+  options?: MetricsOptions
 ): T | null {
-  return extreme(value, key, 1);
+  return extreme(value, key, 1, 'maxBy', options);
 }
 export function summarizeBy<T>(
   value: readonly T[] | null | undefined,
-  key: keyof T
+  key: keyof T,
+  options?: MetricsOptions
 ): NumericSummary | null {
-  const fields = fieldNumbers(value, key);
+  const fields = numericRows(
+    value,
+    key,
+    'summarizeBy',
+    options?.skipInvalid
+  )?.fields;
   if (!fields?.length) return null;
   let sum = 0,
     min = fields[0],
@@ -68,9 +87,15 @@ export function summarizeBy<T>(
 export function percentileBy<T>(
   value: readonly T[] | null | undefined,
   key: keyof T,
-  percentile = 50
+  percentile = 50,
+  options?: MetricsOptions
 ): number | null {
-  const fields = fieldNumbers(value, key);
+  const fields = numericRows(
+    value,
+    key,
+    'percentileBy',
+    options?.skipInvalid
+  )?.fields;
   if (
     !fields?.length ||
     !finite(percentile) ||
@@ -90,26 +115,47 @@ export function percentileBy<T>(
 export function weightedAverageBy<T>(
   value: readonly T[] | null | undefined,
   valueKey: keyof T,
-  weightKey: keyof T
+  weightKey: keyof T,
+  options?: MetricsOptions
 ): number | null {
-  const values = fieldNumbers(value, valueKey),
-    weights = fieldNumbers(value, weightKey);
-  if (!values?.length || !weights || weights.some(n => n < 0)) return null;
+  const owner = 'weightedAverageBy';
+  if (!rows(value, owner) || !validKey(valueKey) || !validKey(weightKey))
+    return null;
   let weight = 0,
-    total = 0;
-  for (let i = 0; i < values.length; i++) {
-    weight += weights[i];
-    total += values[i] * weights[i];
+    total = 0,
+    used = 0;
+  for (let i = 0; i < value.length; i++) {
+    const field = ownValue(value[i], valueKey),
+      w = ownValue(value[i], weightKey);
+    if (!finite(field) || !finite(w)) {
+      if (options?.skipInvalid) continue;
+      report(
+        owner,
+        value,
+        `value/weight at index ${i} is not a finite number; returning null (pass { skipInvalid: true } to ignore such rows).`
+      );
+      return null;
+    }
+    if (w < 0) return null;
+    weight += w;
+    total += field * w;
+    used++;
   }
-  return finite(weight) && weight > 0 && finite(total)
+  return used && finite(weight) && weight > 0 && finite(total)
     ? finiteResult(total / weight)
     : null;
 }
 export function extentBy<T>(
   value: readonly T[] | null | undefined,
-  key: keyof T
+  key: keyof T,
+  options?: MetricsOptions
 ): [number, number] | null {
-  const fields = fieldNumbers(value, key);
+  const fields = numericRows(
+    value,
+    key,
+    'extentBy',
+    options?.skipInvalid
+  )?.fields;
   if (!fields?.length) return null;
   let min = fields[0],
     max = min;

@@ -10,7 +10,7 @@ describe('Catalog', () => {
     const fixture = TestBed.createComponent(Catalog);
     await fixture.whenStable();
     const element = fixture.nativeElement as HTMLElement;
-    expect(element.querySelectorAll('.catalog-card').length).toBe(101);
+    expect(element.querySelectorAll('.catalog-card').length).toBe(113);
     expect(element.querySelector('.release-tag')).toBeNull();
     expect(element.textContent).not.toMatch(/2\.0 preview|in review|sprint \d preview/i);
     const search = element.querySelector('input')!;
@@ -25,6 +25,6 @@ describe('Catalog', () => {
     expect(element.textContent).toContain('No matches yet.');
     element.querySelector('button')!.click();
     await fixture.whenStable();
-    expect(element.querySelectorAll('.catalog-card').length).toBe(101);
+    expect(element.querySelectorAll('.catalog-card').length).toBe(113);
   });
 });

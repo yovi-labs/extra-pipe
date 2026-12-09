@@ -325,4 +325,71 @@ export const DATES_EXAMPLES = [
     componentContext:
       "readonly start = new Date('2026-01-01T12:00:00Z');\n  readonly end = new Date('2026-01-02T12:00:00Z');",
   },
+  {
+    selector: 'age',
+    className: 'AgePipe',
+    category: 'Dates',
+    description: 'Whole years since a birth date, with a caller-controlled clock.',
+    example: '{{ birthDate | age: referenceTime }}',
+    componentContext:
+      "readonly birthDate = new Date('2000-06-16T00:00:00Z');\n  readonly referenceTime = new Date('2026-06-15T10:00:00Z');",
+    output: '25',
+    contract:
+      'Whole years since a birth date, with a caller-controlled clock. Signature: age(value: DateInput | null | undefined, reference: DateInput). See the shared 101 contracts for bounds and invalid inputs. Returns number | null. Whole UTC calendar years completed; a birth date after the reference day returns null. The reference time must be supplied and updated by the caller.',
+    invalid: 'null',
+    locale: 'No locale argument. No internal timer.',
+    pure: true,
+    status: 'preview',
+    json: false,
+    keyValue: false,
+    sample: {
+      input: '2000-06-16T00:00:00Z',
+      parameters: ['2026-06-15T10:00:00Z'],
+    },
+    parameterNames: ['referenceTime'],
+  },
+  {
+    selector: 'isToday',
+    className: 'IsTodayPipe',
+    category: 'Dates',
+    description: 'Whether a date is on the same UTC day as a reference time.',
+    example: '{{ createdAt | isToday: referenceTime }}',
+    componentContext:
+      "readonly createdAt = new Date('2026-06-15T08:00:00Z');\n  readonly referenceTime = new Date('2026-06-15T10:00:00Z');",
+    output: 'true',
+    contract:
+      'Whether a date is on the same UTC day as a reference time. Signature: isToday(value: DateInput | null | undefined, reference: DateInput). See the shared 101 contracts for bounds and invalid inputs. Returns boolean. Compares UTC calendar days; invalid dates are false. The reference time must be supplied and updated by the caller.',
+    invalid: 'false',
+    locale: 'No locale argument. No internal timer.',
+    pure: true,
+    status: 'preview',
+    json: false,
+    keyValue: false,
+    sample: {
+      input: '2026-06-15T08:00:00Z',
+      parameters: ['2026-06-15T10:00:00Z'],
+    },
+    parameterNames: ['referenceTime'],
+  },
+  {
+    selector: 'addDays',
+    className: 'AddDaysPipe',
+    category: 'Dates',
+    description: 'Shift a date by whole days, keeping the UTC time of day.',
+    example: '{{ "2026-01-31T12:30:00Z" | addDays: 1 }}',
+    output: '2026-02-01T12:30:00.000Z',
+    contract:
+      'Shift a date by whole days, keeping the UTC time of day. Signature: addDays(value: DateInput | null | undefined, days: number). See the shared 101 contracts for bounds and invalid inputs. Returns string. Whole days from -36,500 to 36,500 in UTC (no DST shifts); UTC ISO output. Invalid dates, fractional days or out-of-range results return empty text.',
+    invalid: '""',
+    locale: 'No locale argument.',
+    pure: true,
+    status: 'preview',
+    json: false,
+    keyValue: false,
+    sample: {
+      input: '2026-01-31T12:30:00Z',
+      parameters: [1],
+    },
+    parameterNames: ['days'],
+  },
 ] as const satisfies readonly PipeExample[];

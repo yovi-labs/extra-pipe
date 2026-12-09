@@ -167,3 +167,12 @@ export function pathEntries(
     return [];
   }
 }
+/** True for null/undefined, empty text, arrays, Maps/Sets and plain objects with no own keys; numbers and booleans are never empty. */
+export function isEmpty(value: unknown): boolean {
+  if (value === null || value === undefined) return true;
+  if (typeof value === 'string' || Array.isArray(value))
+    return value.length === 0;
+  if (value instanceof Map || value instanceof Set) return value.size === 0;
+  if (plainRecord(value)) return Object.keys(value).length === 0;
+  return false;
+}

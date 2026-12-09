@@ -24,12 +24,14 @@ describe('Home', () => {
   });
   it('keeps a centered hero and three concise features with working destinations', () => {
     expect(element.querySelectorAll('section').length).toBe(1);
+    expect(element.querySelectorAll('.stats > div').length).toBe(4);
+    expect(element.querySelectorAll('.steps li').length).toBe(4);
     expect(element.querySelectorAll('h1').length).toBe(1);
     expect(element.querySelector('section')?.getAttribute('aria-labelledby')).toBe('home-title');
     expect(element.querySelector('.hero-actions .primary')?.getAttribute('href')).toBe('/pipes');
     expect(element.querySelector('h1')?.textContent).toContain('The Angular Toolkit');
     expect(element.querySelector('h1')?.textContent).toContain('for Everyday Interfaces');
-    expect(element.textContent).toContain('Angular 20–22');
+    expect(element.querySelector('.stats')?.textContent).toContain('100+');
     expect(element.querySelectorAll('.feature-row article').length).toBe(3);
     expect(element.querySelector('.hero-actions .secondary')?.getAttribute('href')).toBe(
       '/pipes/compactNumber',
@@ -69,7 +71,6 @@ describe('Home', () => {
     expect(element.querySelector('.install-panel')).toBeNull();
     expect(element.querySelector('.release-note')).toBeNull();
     expect(element.querySelector('.hero-highlight')).not.toBeNull();
-    expect(element.textContent).not.toContain('100+');
   });
   it('retains Extra Pipe identity without copying third-party endorsements', () => {
     expect(element.querySelector('.source-link')?.getAttribute('href')).toBe(

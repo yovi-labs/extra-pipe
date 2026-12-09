@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" color="#000">
+  <title>Extra Pipe</title>
+  <g transform="translate(-1 0)">
+    
+    <g fill="currentColor">
+      <rect x="14" y="10" width="11" height="44" rx="5.5"/>
+      <rect x="14" y="10" width="38" height="11" rx="5.5"/>
+      <rect x="14" y="26.5" width="25" height="11" rx="5.5"/>
+      <rect x="14" y="43" width="38" height="11" rx="5.5"/>
+    </g>
+    <circle cx="49" cy="32" r="4.6" fill="currentColor"/>
+  </g>
+</svg>

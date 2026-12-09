@@ -1,39 +1,48 @@
+@import '@fontsource-variable/outfit/index.css';
 @import './styles-layout.css';
 @import './styles-playground.css';
 
 :root {
   color-scheme: dark;
-  --ink: #f4f4f5;
-  --muted: #b3b3bb;
-  --accent: #df9cff;
-  --brand-pink: #bb005d;
-  --brand-magenta: #8b20ca;
-  --brand-violet: #5b21b6;
+  --ink: #f6f6f8;
+  --muted: #a9a9b8;
+  --accent: #ff7ab8;
+  /* Brand gradient: the logo's amber, pink and violet. */
+  --brand-amber: #ffc46b;
+  --brand-pink: #ff5fa2;
+  --brand-violet: #8b5cff;
   --brand-gradient: linear-gradient(
-    115deg,
-    var(--brand-pink),
-    var(--brand-magenta),
+    100deg,
+    var(--brand-amber),
+    var(--brand-pink) 52%,
     var(--brand-violet)
   );
-  --heading-pink: #ff73b5;
-  --heading-magenta: #db9fff;
-  --heading-violet: #a9adff;
+  /* Slightly lighter stops so gradient headline text stays readable on every surface. */
+  --heading-amber: #ffd493;
+  --heading-pink: #ff82b8;
+  --heading-violet: #b39bff;
   --heading-gradient: linear-gradient(
-    110deg,
-    var(--heading-pink),
-    var(--heading-magenta),
+    100deg,
+    var(--heading-amber),
+    var(--heading-pink) 52%,
     var(--heading-violet)
   );
-  --accent-soft: #29232f;
-  --control-border: #7b7b87;
-  --code-surface: #111114;
-  --code-ink: #fafafa;
-  --surface: #242424;
-  --canvas: #191919;
-  --line: #353539;
+  --accent-soft: #1a121d;
+  --control-border: #80808f;
+  --code-surface: #08080c;
+  --code-ink: #f4f4f7;
+  --surface: #0d0d12;
+  --surface-raised: #13131a;
+  --canvas: #050507;
+  --line: #25252f;
+  --radius: 24px;
+  --font-display: 'Outfit Variable', 'Outfit', ui-sans-serif, system-ui, sans-serif;
 }
 * {
   box-sizing: border-box;
+}
+html {
+  background: var(--canvas);
 }
 body {
   margin: 0;
@@ -49,6 +58,7 @@ body {
     sans-serif;
   font-size: 16px;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 a {
   color: var(--accent);
@@ -67,42 +77,50 @@ a:hover {
   left: 8px;
   padding: 12px;
   background: var(--surface);
-  z-index: 10;
+  z-index: 30;
   transform: translateY(-160%);
 }
 .skip-link:focus {
   transform: none;
 }
+/* Sticky, softly blurred header */
 .site-header {
-  max-width: 1200px;
-  margin: auto;
-  padding: 8px 32px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--line);
+  gap: 24px;
+  padding: 10px max(24px, calc((100% - 1200px) / 2));
+  background: #050507cc;
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid #ffffff12;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ink);
-  font-size: 20px;
-  font-weight: 750;
   text-decoration: none;
 }
-.brand > span {
+.brand img {
   display: block;
-  font-size: 20px;
-  color: var(--ink);
-  font-weight: 750;
+  height: 36px;
+  width: auto;
 }
 .container {
-  max-width: 1120px;
+  max-width: 1200px;
   margin: auto;
-  padding: 32px 32px;
+  padding: 40px 32px 64px;
 }
+/* Gradient text. Falls back to the solid accent where background-clip is missing. */
+.gradient-text,
 .hero-highlight {
   color: var(--accent);
 }
 @supports (background-clip: text) {
+  .gradient-text,
   .hero-highlight {
     background: var(--heading-gradient);
     background-clip: text;
@@ -113,19 +131,25 @@ a:hover {
   color: var(--accent);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
 }
 h1 {
   font-size: clamp(40px, 7vw, 76px);
-  line-height: 1.08;
-  letter-spacing: -0.055em;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
   margin: 24px 0;
 }
 h2 {
-  font-size: 24px;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  font-size: 26px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 .intro {
   font-size: 20px;
@@ -134,16 +158,17 @@ h2 {
 }
 .panel {
   margin: 40px 0;
-  padding: 24px;
+  padding: 28px;
   border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
 }
 pre {
   background: var(--code-surface);
   color: var(--code-ink);
   padding: 20px;
-  border-radius: 10px;
+  border-radius: 14px;
+  border: 1px solid #ffffff0f;
   overflow: auto;
   font-size: 14px;
 }
@@ -153,7 +178,6 @@ pre {
 }
 footer {
   color: var(--muted);
-  border-top: 1px solid var(--line);
   font-size: 14px;
 }
 button,
@@ -168,12 +192,12 @@ a.button {
 }
 @media (max-width: 600px) {
   .container {
-    padding: 32px 20px;
+    padding: 32px 20px 48px;
   }
   .site-header {
-    padding: 20px;
+    padding: 12px 20px;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 8px 16px;
   }
   .code-heading {
     flex-wrap: wrap;
@@ -185,29 +209,10 @@ a.button {
     flex-direction: column;
     min-height: 100svh;
   }
-  .site-header,
-  .site-footer {
-    width: 100%;
-    max-width: 1600px;
-    margin-block: 0;
-    padding-inline: 40px;
-  }
-  .site-header {
-    padding-block: 16px;
-  }
   main.container {
     flex: 1;
     width: 100%;
-    margin-block: 0;
-  }
-  main.container:has(app-home) {
-    display: flex;
-    flex-direction: column;
-    max-width: 1440px;
-    padding-inline: 40px;
-  }
-  .site-footer {
-    padding-block: 24px;
+    max-width: 1320px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -220,6 +225,7 @@ a.button {
   }
 }
 @media (forced-colors: active) {
+  .gradient-text,
   .hero-highlight {
     background: none;
     color: CanvasText;

@@ -6,3 +6,4 @@ export * from './pipes/path-entries.pipe';
 export * from './pipes/pick.pipe';
 export * from './pipes/prune-empty.pipe';
 export * from './pipes/rename-keys.pipe';
+export * from './pipes/is-empty.pipe';

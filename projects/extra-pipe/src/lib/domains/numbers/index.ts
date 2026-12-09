@@ -13,3 +13,5 @@ export * from './pipes/number-range.pipe';
 export * from './pipes/number-to-words.pipe';
 export * from './pipes/replace-comma.pipe';
 export * from './pipes/round-half.pipe';
+export * from './pipes/zero-pad.pipe';
+export * from './pipes/signed-number.pipe';

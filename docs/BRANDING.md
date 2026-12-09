@@ -1,23 +1,37 @@
 # Extra Pipe website identity
 
-The website uses an Angular-inspired magenta-to-violet palette and an original connected-pipeline monogram. A rounded upper pipe forms a **P**, while the three horizontal levels suggest an **E**: Extra Pipe in one connected silhouette. A broad lower outlet carries the flow onward. Two connected paths replace the earlier terminal-style operator and small plus detail. The silhouette works without the gradient. It is not Angular's logo and does not imply Angular endorsement. Direction reference: [Angular press kit](https://angular.dev/press-kit).
+The 2.1 website uses a near-black canvas, glass-like raised surfaces, large rounded cards, pill buttons and an amber → pink → violet gradient. Headings use the self-hosted Outfit variable font (SIL OFL, `@fontsource-variable/outfit`); body text stays on the system stack. All illustration is original CSS/SVG. No third-party template assets are used.
 
-## Shared assets and tokens
+## Logo
 
-`projects/test-app/public/extra-pipe-mark.svg` is the navigation mark and favicon. Its 64 × 64 viewBox uses consistent six-unit strokes and rounded pipe bends, remaining readable at 16 px; navigation reserves a 40 × 40 box to prevent layout shifts. The SVG has no fonts, external assets, scripts or animation. The home link supplies the accessible name, so the embedded image has empty alt text.
+The mark is a bold, rounded **E**: a vertical pipe spine with three bars, filled with the amber → pink → violet gradient. The middle bar is shorter and releases a bright dot, a value leaving the pipe. It stays legible at 16 px and works in one colour. Wordmark: **Extra** in white (or ink on light backgrounds) and **Pipe** in the brand gradient, set in Outfit and converted to outlines so the SVGs need no fonts.
 
-`projects/test-app/src/styles.css` owns the palette. The original logo and primary-button gradient stops remain `#bb005d`, `#8b20ca`, and `#5b21b6`. The dark canvas is `#191919`, with elevated `#242424` surfaces, light text and restrained borders. Heading text uses a separate, lighter gradient (`#ff73b5`, `#db9fff`, `#a9adff`) so every part remains readable against the dark canvas. Body copy, secondary actions, focus rings, tags and notices use solid colors. Do not use the subtle divider token as the sole boundary for form controls.
+Files in `projects/test-app/public/`:
 
-Text pairs target at least 4.5:1; control boundaries and focus rings target at least 3:1. `scripts/website-brand.test.mjs` checks the token pairs and 101 sRGB samples along each gradient segment: white text on the original button gradient, and lighter heading colors on all dark surfaces. These checks supplement, not replace, browser accessibility review. Forced-colors mode restores solid system colors for the headline and primary action; reduced-motion behavior remains in place.
+| File | Use |
+| --- | --- |
+| `extra-pipe-mark.svg` | App-tile mark; favicon |
+| `apple-touch-icon.png` | 180 px touch icon |
+| `brand/extra-pipe-logo.svg` / `.png` | Horizontal lockup for dark backgrounds (header, footer) |
+| `brand/extra-pipe-logo-light.svg` / `.png` | Lockup for light backgrounds |
+| `brand/extra-pipe-glyph.svg`, `-mono.svg`, `-512.png` | Mark without tile; one-colour version (`currentColor`) |
+| `brand/extra-pipe-mark-512.png` | Large app tile |
+| `brand/extra-pipe-social.png` | 1280 × 640 social preview |
 
-## Copy and release status
+Keep clear space equal to the outlet dot's diameter times two around the lockup. Do not recolour the gradient, stretch the mark, or place the gradient wordmark on a light surface (use the light lockup). Minimum sizes: mark 16 px, lockup 100 px wide. The SVGs contain no scripts, fonts, images or external references; `scripts/website-brand.test.mjs` enforces that.
 
-The homepage leads with a compact, copyable **npm install extra-pipe** command, followed by a centered gradient headline, one short description and working exploration/example links. Three concise feature columns sit beneath a compatibility strip. Keep search and runnable examples in their existing catalogue/detail routes; do not create a second catalogue. Avoid count badges, repeated marketing sections, sprint/preview badges and publication paragraphs in the public interface. Package publication status belongs in release records, not repeated marketing copy. Do not change npm availability, version manifests or indexing policy as part of a visual refresh.
+## Tokens
 
-## Action styling
+`projects/test-app/src/styles.css` owns the palette: canvas `#050507`, surfaces `#0d0d12`/`#13131a`, gradient stops amber `#ffc46b`, pink `#ff5fa2`, violet `#8b5cff`, with lighter heading stops (`#ffd493`, `#ff82b8`, `#b39bff`) so gradient text stays readable. Text pairs target ≥ 4.5:1 and control borders and focus rings ≥ 3:1; the dark primary-button label (`#1a0b14`) is checked against 101 samples along each gradient segment. Forced-colors mode restores solid system colours. Motion on the homepage (flowing pipe line, floating tiles, card hover lift) is opt-in under `prefers-reduced-motion: no-preference`.
 
-Use the shared `.button` base for navigation actions: 12px corners, aligned labels/icons, and at least 52px homepage targets (56px on wide screens). Primary uses the checked brand gradient, secondary uses the elevated surface with a clear control border, and ghost remains quiet until hover or keyboard focus. Decorative SVG icons have `aria-hidden="true"` and `focusable="false"`; the link text supplies the accessible name. Small copy buttons retain 44px targets and announce success, switching their copy icon to a check without changing their reserved width. At narrow sizes the homepage actions stack at equal widths. Keep keyboard outlines, reduced-motion opt-in transitions and forced-colors fallback intact.
+## Layout and copy
+
+Sticky blurred header; homepage order: install command, hero with illustration, stats, three feature cards, four-step strip, closing call to action. Search and runnable examples stay in the catalogue and detail routes. Avoid count badges beyond the stats row, preview/sprint badges and publication paragraphs.
+
+## Regenerating the logo
+
+The SVG/PNG set is generated by a script that converts the Outfit wordmark to outlines; edit the pipe path and gradient there, then re-export and re-run `node --test scripts/website-brand.test.mjs`.
 
 ## Verification
 
-Run `node --test scripts/website-brand.test.mjs`, website lint and website tests, then build the static website. Check desktop and 320 px layouts, keyboard focus, logo loading, catalog/detail navigation, and browser console. CI runs the brand checks alongside the existing website, security and three-run mobile performance checks.
+Run `node --test scripts/website-brand.test.mjs`, website lint and tests, then build the static website. Check desktop and 320 px layouts, keyboard focus, catalogue/detail navigation and the browser console.

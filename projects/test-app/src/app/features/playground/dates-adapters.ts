@@ -14,6 +14,9 @@ import {
   quarter,
   RelativeTimePipe,
   unixTimestamp,
+  addDays,
+  age,
+  isToday,
 } from 'extra-pipe';
 import type { PipeAdapter } from './json-contracts';
 import {
@@ -109,4 +112,16 @@ export const DATES_ADAPTERS = {
     [nullable(dateInput), dateInput, optional(number)],
     (value, parameters, _locale) => [value, parameters[0], parameters[1]],
   ),
+  age: adapt(age, [nullable(dateInput), dateInput], (value, parameters, _locale) => [
+    value,
+    parameters[0],
+  ]),
+  isToday: adapt(isToday, [nullable(dateInput), dateInput], (value, parameters, _locale) => [
+    value,
+    parameters[0],
+  ]),
+  addDays: adapt(addDays, [nullable(dateInput), number], (value, parameters, _locale) => [
+    value,
+    parameters[0],
+  ]),
 } satisfies Readonly<Record<string, PipeAdapter>>;

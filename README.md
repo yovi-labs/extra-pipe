@@ -162,6 +162,10 @@ All 101 pipes are pure, standalone, typed and documented. See the
 and [review checklist](docs/REVIEW-2.0.md). The [2.0.0 release checklist](docs/RELEASE-2.0.md)
 records versioning and verification. Publication and deployment remain separate steps.
 
+## Support
+
+Extra Pipe is free and MIT licensed. If it saves you time, you can support its development on [Ko-fi](https://ko-fi.com/yovilabs). Thank you.
+
 ## License
 
 [MIT](LICENSE)

@@ -111,7 +111,7 @@ writeFileSync(
   "import { bootstrapApplication } from '@angular/platform-browser';\nimport { ExamplesComponent } from './examples.component';\nbootstrapApplication(ExamplesComponent).catch(error => console.error(error));\n"
 );
 npm(['exec', '--', 'ng', 'build', '--configuration', 'production'], consumer);
-console.log('PASS: all 101 actual website standalone examples compiled.');
+console.log('PASS: all 113 actual website standalone examples compiled.');
 if (major === 22) {
   function builtScripts(directory) {
     return readdirSync(directory, { withFileTypes: true })

@@ -210,4 +210,26 @@ export const OBJECTS_EXAMPLES = [
     },
     parameterNames: [],
   },
+  {
+    selector: 'isEmpty',
+    className: 'IsEmptyPipe',
+    category: 'Utilities',
+    description: 'Whether a value is nullish or an empty string, array, Map, Set or plain object.',
+    example: '{{ items | isEmpty }}',
+    componentContext: 'readonly items: unknown[] = [];',
+    output: 'true',
+    contract:
+      'Whether a value is nullish or an empty string, array, Map, Set or plain object. Signature: isEmpty(value: unknown). See the shared 101 contracts for bounds and invalid inputs. Returns boolean. null, undefined, empty text, empty arrays/Maps/Sets and plain objects without own keys are empty; whitespace, 0, false, NaN, dates and class instances are not.',
+    invalid: 'true',
+    locale: 'No locale argument.',
+    pure: true,
+    status: 'preview',
+    json: false,
+    keyValue: false,
+    sample: {
+      input: [],
+      parameters: [],
+    },
+    parameterNames: [],
+  },
 ] as const satisfies readonly PipeExample[];

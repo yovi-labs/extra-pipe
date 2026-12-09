@@ -175,3 +175,34 @@ export function dateSequence(
     (_, i) => new Date((start + i * stepDays) * DAY_MS)
   );
 }
+/** Whole UTC calendar years completed since the birth date; null for a birth date after the reference day. */
+export function age(
+  value: DateInput | null | undefined,
+  reference: DateInput
+): number | null {
+  const born = toValidDate(value),
+    now = toValidDate(reference);
+  if (!born || !now || day(born)! > day(now)!) return null;
+  const beforeBirthday =
+    now.getUTCMonth() < born.getUTCMonth() ||
+    (now.getUTCMonth() === born.getUTCMonth() &&
+      now.getUTCDate() < born.getUTCDate());
+  return now.getUTCFullYear() - born.getUTCFullYear() - (beforeBirthday ? 1 : 0);
+}
+/** True when both instants fall on the same UTC calendar day. */
+export function isToday(
+  value: DateInput | null | undefined,
+  reference: DateInput
+): boolean {
+  return calendarDayDifference(value, reference) === 0;
+}
+/** Shift by whole days (±36,500) preserving the UTC time of day; ISO string, or empty text when invalid. */
+export function addDays(
+  value: DateInput | null | undefined,
+  days: number
+): string {
+  const date = toValidDate(value);
+  if (!date || !integer(days, -36500, 36500)) return '';
+  const shifted = new Date(date.getTime() + days * DAY_MS);
+  return Number.isNaN(shifted.getTime()) ? '' : shifted.toISOString();
+}

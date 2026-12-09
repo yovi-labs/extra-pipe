@@ -2,10 +2,17 @@ import {
   integer,
   ownValue,
   records,
+  report,
+  rows,
   sameValueZero,
   validKey,
 } from '../../internal/validation';
-import { CountGroup, PageResult, PartitionResult } from './collections.types';
+import {
+  CountGroup,
+  PageResult,
+  PartitionResult,
+  PipeGroup,
+} from './collections.types';
 export function chunk<T>(
   value: readonly T[] | null | undefined,
   size = 2
@@ -55,7 +62,7 @@ export function partition<T, K extends keyof T>(
 ): PartitionResult<T> {
   const matching: T[] = [],
     remaining: T[] = [];
-  if (records(value) && validKey(key))
+  if (rows(value, 'partition') && validKey(key))
     for (const item of value) {
       (sameValueZero(ownValue(item, key), expected)
         ? matching
@@ -104,7 +111,7 @@ export function pluck<T, K extends keyof T>(
   value: readonly T[] | null | undefined,
   key: K
 ): (T[K] | undefined)[] {
-  if (!records(value) || !validKey(key)) return [];
+  if (!rows(value, 'pluck') || !validKey(key)) return [];
   return value.map(item => ownValue(item, key) as T[K] | undefined);
 }
 export function filterBy<T, K extends keyof T>(
@@ -112,7 +119,7 @@ export function filterBy<T, K extends keyof T>(
   key: K,
   expected: T[K]
 ): T[] {
-  if (!records(value) || !validKey(key)) return [];
+  if (!rows(value, 'filterBy') || !validKey(key)) return [];
   return value.filter(item =>
     sameValueZero(ownValue(item, key), expected)
   ) as T[];
@@ -123,7 +130,13 @@ function keyedSet<T, U, K extends keyof T & keyof U>(
   key: K,
   operation: 'intersection' | 'difference' | 'union' | 'symmetric'
 ): (T | U)[] {
-  if (!records(value) || !records(other) || !validKey(key)) return [];
+  const owner = {
+    intersection: 'intersectionBy',
+    difference: 'differenceBy',
+    union: 'unionBy',
+    symmetric: 'symmetricDifferenceBy',
+  }[operation];
+  if (!rows(value, owner) || !rows(other, owner) || !validKey(key)) return [];
   const leftKeys = new Set(value.map(item => ownValue(item, key))),
     rightKeys = new Set(other.map(item => ownValue(item, key))),
     seen = new Set<unknown>();
@@ -186,7 +199,7 @@ export function indexBy<T, K extends keyof T>(
   key: K
 ): Map<T[K] | undefined, T> {
   const result = new Map<T[K] | undefined, T>();
-  if (records(value) && validKey(key))
+  if (rows(value, 'indexBy') && validKey(key))
     for (const item of value)
       result.set(ownValue(item, key) as T[K], item as T);
   return result;
@@ -195,7 +208,7 @@ export function countBy<T, K extends keyof T>(
   value: readonly T[] | null | undefined,
   key: K
 ): CountGroup<T[K] | undefined>[] {
-  if (!records(value) || !validKey(key)) return [];
+  if (!rows(value, 'countBy') || !validKey(key)) return [];
   const counts = new Map<T[K], number>();
   for (const item of value) {
     const identity = ownValue(item, key) as T[K];
@@ -208,7 +221,12 @@ export function mergeBy<T, U, K extends keyof T & keyof U>(
   other: readonly U[],
   key: K
 ): (T | U)[] {
-  if (!records(value) || !records(other) || !validKey(key)) return [];
+  if (
+    !records(value, 'mergeBy') ||
+    !records(other, 'mergeBy') ||
+    !validKey(key)
+  )
+    return [];
   const merged = new Map<unknown, T | U>();
   for (const item of [...value, ...other]) {
     const identity = ownValue(item, key);
@@ -241,4 +259,77 @@ export function paginate<T>(
     totalItems: value.length,
     totalPages: Math.ceil(value.length / pageSize),
   };
+}
+/** Preserves encounter order; Map handles arbitrary keys without prototype writes. */
+export function groupBy<T, K extends keyof T>(
+  items: readonly T[] | null | undefined,
+  key: K
+): PipeGroup<T, T[K]>[] {
+  if (!Array.isArray(items)) {
+    report('groupBy', items, 'expected an array of objects.');
+    return [];
+  }
+  if (
+    typeof key !== 'string' &&
+    typeof key !== 'number' &&
+    typeof key !== 'symbol'
+  )
+    return [];
+  const bad = items.findIndex(
+    item => item === null || typeof item !== 'object'
+  );
+  if (bad >= 0) {
+    report('groupBy', items, `item at index ${bad} is not an object.`);
+    return [];
+  }
+  const groups = new Map<T[K], PipeGroup<T, T[K]>>();
+  for (const item of items) {
+    const value = Object.prototype.hasOwnProperty.call(item, key)
+      ? item[key]
+      : (undefined as T[K]);
+    let group = groups.get(value);
+    if (!group) {
+      group = { key: value, items: [] };
+      groups.set(value, group);
+    }
+    group.items.push(item);
+  }
+  return Array.from(groups.values());
+}
+/** First record whose own field equals the expected value (SameValueZero), or null. */
+export function findBy<T, K extends keyof T>(
+  value: readonly T[] | null | undefined,
+  key: K,
+  expected: T[K]
+): T | null {
+  if (!rows(value, 'findBy') || !validKey(key)) return null;
+  return (
+    (value.find(item => sameValueZero(ownValue(item, key), expected)) as
+      | T
+      | undefined) ?? null
+  );
+}
+/** True when at least one record's own field equals the expected value. */
+export function someBy<T, K extends keyof T>(
+  value: readonly T[] | null | undefined,
+  key: K,
+  expected: T[K]
+): boolean {
+  return (
+    rows(value, 'someBy') &&
+    validKey(key) &&
+    value.some(item => sameValueZero(ownValue(item, key), expected))
+  );
+}
+/** True when every record's own field equals the expected value; an empty list is true, invalid input false. */
+export function everyBy<T, K extends keyof T>(
+  value: readonly T[] | null | undefined,
+  key: K,
+  expected: T[K]
+): boolean {
+  return (
+    rows(value, 'everyBy') &&
+    validKey(key) &&
+    value.every(item => sameValueZero(ownValue(item, key), expected))
+  );
 }
