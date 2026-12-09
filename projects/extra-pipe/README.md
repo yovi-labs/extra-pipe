@@ -34,12 +34,11 @@ Pipes are standalone and belong in a component's `imports` array. Extra Pipe 2.0
 
 These display pipes are pure and return an empty string for invalid input. The formatting pipes use Angular's `LOCALE_ID`; text pipes are grapheme-safe without a locale parameter. The complete API reference, compatibility notes, and runnable demo instructions are in the [repository README](https://github.com/yovi-labs/extra-pipe#readme).
 
-## Extra Pipe 2.0.0
+## Extra Pipe 2.1
 
-Sprint 2 expands the catalogue to **101 canonical standalone pipes**
-(100+), without compatibility pipe aliases. It adds 12 text, 17 collection, eight
+The catalogue has **113 canonical standalone pipes** (100+), without compatibility pipe aliases. Version 2.0 added 12 text, 17 collection, eight
 object, 12 metric, eight number/localization and ten UTC calendar pipes on top
-of the previous 34. Each new selector has a pure adapter, typed helper, documented
+of the previous 34. Each selector has a pure adapter, typed helper, documented
 invalid contract and frozen-input tests. See the repository's shared
 [101 contracts](https://github.com/yovi-labs/extra-pipe/blob/develop/docs/PIPE-101-CONTRACTS.md)
 and domain references for signatures, defaults and live website examples.
@@ -49,8 +48,10 @@ byteSize, truncateMiddle, slugify, groupBy, orderBy and uniqueBy. Their typed fu
 exported. Superseded selectors/classes are removed in 2.0; collections are readonly
 inputs and pure pipes require replacement references when data changes.
 
+**New in 2.1:** `findBy`, `someBy`, `everyBy`, `camelCase`, `kebabCase`, `stripHtml`, `age`, `isToday`, `addDays`, `isEmpty`, `zeroPad` and `signedNumber`.
+
 [Review 2.0 migration notes](https://github.com/yovi-labs/extra-pipe/blob/develop/docs/MIGRATION-2.0.md)
-[Follow Sprint 2 delivery](https://github.com/yovi-labs/extra-pipe/milestone/1)
+[Read the changelog](https://github.com/yovi-labs/extra-pipe/blob/main/CHANGELOG.md)
 
 ## Empty results, diagnostics and data changes
 
