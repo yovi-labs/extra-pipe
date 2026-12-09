@@ -10,3 +10,7 @@ export interface HistogramBin {
   readonly upper: number;
   readonly count: number;
 }
+export interface MetricsOptions {
+  /** Ignore rows whose field is not a finite number instead of returning null. */
+  readonly skipInvalid?: boolean;
+}

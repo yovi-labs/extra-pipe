@@ -13,3 +13,7 @@ export interface CountGroup<K> {
   readonly key: K;
   readonly count: number;
 }
+export interface PipeGroup<T, K> {
+  readonly key: K;
+  readonly items: T[];
+}

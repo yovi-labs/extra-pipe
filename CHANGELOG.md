@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Collection and metric pipes now accept class instances as rows (own data fields only; getters stay inert). `mergeBy` still requires plain objects.
+- Metric pipes and functions take an optional trailing `{ skipInvalid: true }` to ignore non-finite rows instead of returning `null`. Default behavior is unchanged.
+- Development builds log a one-time `[extra-pipe]` warning explaining why a pipe returned an empty result; `null`/`undefined` input stays silent and production builds are unaffected.
+- Move `groupBy` and `PipeGroup` into the shared collections function/type modules (public exports unchanged).
+
 ## 2.0.2 — 2026-10-26
 
 - Move the documentation and playground links and npm homepage to https://extra-pipe.netlify.app/.
