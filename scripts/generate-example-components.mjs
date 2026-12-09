@@ -67,7 +67,7 @@ function compileMetadata(file) {
 const catalog = await import(
   pathToFileURL(compileMetadata(resolve(data, 'pipe-catalog.ts'))).href
 );
-assert.equal(catalog.PIPE_DOCS.length, 101);
+assert.equal(catalog.PIPE_DOCS.length, 113);
 const destination = resolve(root, '.artifacts/examples');
 mkdirSync(destination, { recursive: true });
 const imports = [],
@@ -96,5 +96,5 @@ writeFileSync(
     `\n@Component({selector:'app-examples',standalone:true,imports:[${components.join(',')}],template:\`${tags.join('\n')}\`})\nexport class ExamplesComponent {}\n`
 );
 console.log(
-  'Generated all 101 actual website snippets for packed-consumer template compilation.'
+  'Generated all 113 actual website snippets for packed-consumer template compilation.'
 );

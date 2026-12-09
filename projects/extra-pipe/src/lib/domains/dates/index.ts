@@ -13,3 +13,6 @@ export * from './pipes/format-duration.pipe';
 export * from './pipes/format-date-time.pipe';
 export * from './pipes/localized-date.pipe';
 export * from './pipes/relative-time.pipe';
+export * from './pipes/age.pipe';
+export * from './pipes/is-today.pipe';
+export * from './pipes/add-days.pipe';

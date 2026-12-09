@@ -22,3 +22,6 @@ export * from './pipes/truncate-middle.pipe';
 export * from './pipes/truncate.pipe';
 export * from './pipes/underscore-to-title.pipe';
 export * from './pipes/uppercase-from.pipe';
+export * from './pipes/camel-case.pipe';
+export * from './pipes/strip-html.pipe';
+export * from './pipes/kebab-case.pipe';

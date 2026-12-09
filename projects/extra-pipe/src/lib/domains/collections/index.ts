@@ -21,3 +21,6 @@ export * from './pipes/order-by.pipe';
 export * from './pipes/remove-by-key.pipe';
 export * from './pipes/remove-duplicates-by-key.pipe';
 export * from './pipes/unique-by.pipe';
+export * from './pipes/find-by.pipe';
+export * from './pipes/some-by.pipe';
+export * from './pipes/every-by.pipe';

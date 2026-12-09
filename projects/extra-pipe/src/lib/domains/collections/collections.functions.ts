@@ -296,3 +296,40 @@ export function groupBy<T, K extends keyof T>(
   }
   return Array.from(groups.values());
 }
+/** First record whose own field equals the expected value (SameValueZero), or null. */
+export function findBy<T, K extends keyof T>(
+  value: readonly T[] | null | undefined,
+  key: K,
+  expected: T[K]
+): T | null {
+  if (!rows(value, 'findBy') || !validKey(key)) return null;
+  return (
+    (value.find(item => sameValueZero(ownValue(item, key), expected)) as
+      | T
+      | undefined) ?? null
+  );
+}
+/** True when at least one record's own field equals the expected value. */
+export function someBy<T, K extends keyof T>(
+  value: readonly T[] | null | undefined,
+  key: K,
+  expected: T[K]
+): boolean {
+  return (
+    rows(value, 'someBy') &&
+    validKey(key) &&
+    value.some(item => sameValueZero(ownValue(item, key), expected))
+  );
+}
+/** True when every record's own field equals the expected value; an empty list is true, invalid input false. */
+export function everyBy<T, K extends keyof T>(
+  value: readonly T[] | null | undefined,
+  key: K,
+  expected: T[K]
+): boolean {
+  return (
+    rows(value, 'everyBy') &&
+    validKey(key) &&
+    value.every(item => sameValueZero(ownValue(item, key), expected))
+  );
+}

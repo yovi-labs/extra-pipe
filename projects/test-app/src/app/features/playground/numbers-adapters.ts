@@ -14,6 +14,8 @@ import {
   RoundHalfPipe,
   roundTo,
   roundToStep,
+  signedNumber,
+  zeroPad,
 } from 'extra-pipe';
 import type { PipeAdapter } from './json-contracts';
 import {
@@ -107,5 +109,14 @@ export const NUMBERS_ADAPTERS = {
     numberBase,
     [nullable(number), optional(number)],
     (value, parameters, _locale) => [value, parameters[0]],
+  ),
+  zeroPad: adapt(zeroPad, [nullable(number), optional(number)], (value, parameters, _locale) => [
+    value,
+    parameters[0],
+  ]),
+  signedNumber: adapt(
+    signedNumber,
+    [nullable(number), optional(number), optional(oneOf('decimal', 'percent')), optional(text)],
+    (value, parameters, locale) => [value, parameters[0], parameters[1], locale],
   ),
 } satisfies Readonly<Record<string, PipeAdapter>>;

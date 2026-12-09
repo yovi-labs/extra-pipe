@@ -210,11 +210,23 @@ const EXPECTED: Readonly<Record<string, unknown>> = {
     '2026-01-02T00:00:00.000Z',
     '2026-01-03T00:00:00.000Z',
   ],
+  findBy: { id: 2, role: 'user' },
+  someBy: true,
+  everyBy: false,
+  camelCase: 'helloWorldFooBar',
+  kebabCase: 'foo-bar-baz',
+  stripHtml: 'Hello world',
+  age: 25,
+  isToday: true,
+  addDays: '2026-02-01T12:30:00.000Z',
+  isEmpty: true,
+  zeroPad: '007',
+  signedNumber: '+12.5%',
 };
 describe('67 expansion examples', () => {
   it('keeps samples, docs and explicit adapters aligned', () => {
-    expect(Object.keys(SAMPLES).length).toBe(101);
-    expect(PIPE_ADAPTERS.size).toBe(101);
+    expect(Object.keys(SAMPLES).length).toBe(113);
+    expect(PIPE_ADAPTERS.size).toBe(113);
     Object.keys(EXPECTED).forEach((selector) => {
       const fn = PIPE_ADAPTERS.get(selector)!;
       const sample = SAMPLES[selector];

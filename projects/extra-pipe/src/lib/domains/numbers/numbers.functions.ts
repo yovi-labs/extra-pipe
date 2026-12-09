@@ -126,3 +126,31 @@ export function numberBase(
     return '';
   return value.toString(radix);
 }
+/** Zero-pad a non-negative safe integer to a width of 1–20 digits. */
+export function zeroPad(
+  value: number | null | undefined,
+  width = 2
+): string {
+  return integer(value, 0) && integer(width, 1, 20)
+    ? String(value).padStart(width, '0')
+    : '';
+}
+/** Localized number that always shows its sign except for zero, e.g. +12.5%. */
+export function signedNumber(
+  value: number | null | undefined,
+  maximumFractionDigits = 1,
+  style: 'decimal' | 'percent' = 'decimal',
+  locale = 'en-US'
+): string {
+  if (
+    !finite(value) ||
+    !integer(maximumFractionDigits, 0, 20) ||
+    (style !== 'decimal' && style !== 'percent')
+  )
+    return '';
+  return new Intl.NumberFormat(resolveLocale(locale, 'en-US'), {
+    style,
+    signDisplay: 'exceptZero',
+    maximumFractionDigits,
+  }).format(value);
+}

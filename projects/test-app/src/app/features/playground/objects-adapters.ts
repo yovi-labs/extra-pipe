@@ -7,6 +7,7 @@ import {
   pick,
   pruneEmpty,
   renameKeys,
+  isEmpty,
 } from 'extra-pipe';
 import type { JsonRecord, PipeAdapter } from './json-contracts';
 import {
@@ -50,4 +51,5 @@ export const OBJECTS_ADAPTERS = {
   ]),
   pruneEmpty: adapt(pruneEmpty, [nullable(record)], (value, _parameters, _locale) => [value]),
   pathEntries: adapt(pathEntries, [nullable(record)], (value, _parameters, _locale) => [value]),
+  isEmpty: adapt(isEmpty, [unknownValue], (value, _parameters, _locale) => [value]),
 } satisfies Readonly<Record<string, PipeAdapter>>;

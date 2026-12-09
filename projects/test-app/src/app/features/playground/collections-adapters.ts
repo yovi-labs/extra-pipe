@@ -22,6 +22,9 @@ import {
   uniqueBy,
   unzip,
   zip,
+  everyBy,
+  findBy,
+  someBy,
 } from 'extra-pipe';
 import type { JsonRecord, PipeAdapter } from './json-contracts';
 import {
@@ -154,6 +157,21 @@ export const COLLECTIONS_ADAPTERS = {
   paginate: adapt(
     paginate<unknown>,
     [nullable(arrayOf(unknownValue)), optional(number), optional(number)],
+    (value, parameters, _locale) => [value, parameters[0], parameters[1]],
+  ),
+  findBy: adapt(
+    findBy<JsonRecord, string>,
+    [nullable(arrayOf(record)), text, unknownValue],
+    (value, parameters, _locale) => [value, parameters[0], parameters[1]],
+  ),
+  someBy: adapt(
+    someBy<JsonRecord, string>,
+    [nullable(arrayOf(record)), text, unknownValue],
+    (value, parameters, _locale) => [value, parameters[0], parameters[1]],
+  ),
+  everyBy: adapt(
+    everyBy<JsonRecord, string>,
+    [nullable(arrayOf(record)), text, unknownValue],
     (value, parameters, _locale) => [value, parameters[0], parameters[1]],
   ),
 } satisfies Readonly<Record<string, PipeAdapter>>;

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add 12 pure standalone pipes and typed functions (catalogue grows from 101 to 113): `findBy`, `someBy`, `everyBy`, `camelCase`, `kebabCase`, `stripHtml`, `age`, `isToday`, `addDays`, `isEmpty`, `zeroPad`, `signedNumber`. Each has tests, a documented website example and a playground adapter; all compile in clean Angular 20, 21 and 22 consumers.
+- `age` and `isToday` take a caller-controlled reference time like `relativeTime`. `stripHtml` is a display helper, not a sanitizer.
 - Collection and metric pipes now accept class instances as rows (own data fields only; getters stay inert). `mergeBy` still requires plain objects.
 - Metric pipes and functions take an optional trailing `{ skipInvalid: true }` to ignore non-finite rows instead of returning `null`. Default behavior is unchanged.
 - Development builds log a one-time `[extra-pipe]` warning explaining why a pipe returned an empty result; `null`/`undefined` input stays silent and production builds are unaffected.

@@ -199,3 +199,75 @@ export function graphemeCount(value: string | null | undefined): number | null {
 export function splitLines(value: string | null | undefined): string[] {
   return typeof value === 'string' ? value.split(/\r\n|\r|\n/) : [];
 }
+const WORD_PARTS = /\p{Lu}+(?![\p{Ll}])|\p{Lu}?\p{Ll}+|[\p{L}\p{M}]+|\p{N}+/gu;
+/** Words split on non-alphanumerics and lower→upper boundaries, joined as lowerCamelCase. */
+export function camelCase(value: string | null | undefined): string {
+  if (typeof value !== 'string' || value.length > 10_000) return '';
+  const parts = value.match(WORD_PARTS) ?? [];
+  return parts
+    .map((part, index) => {
+      const lower = part.toLocaleLowerCase('en-US');
+      return index === 0
+        ? lower
+        : lower.charAt(0).toLocaleUpperCase('en-US') + lower.slice(1);
+    })
+    .join('');
+}
+const HTML_ENTITIES: Readonly<Record<string, string>> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  '#39': "'",
+  apos: "'",
+  nbsp: '\u00a0',
+};
+/**
+ * Plain text from an HTML string: tags, comments and script/style content are removed and a
+ * few common entities decoded. A display helper, not a sanitizer: never bind the result to innerHTML.
+ */
+export function stripHtml(value: string | null | undefined): string {
+  if (typeof value !== 'string' || value.length > 200_000) return '';
+  let result = '',
+    i = 0;
+  while (i < value.length) {
+    if (value[i] !== '<' || !/[A-Za-z!/?]/.test(value[i + 1] ?? '')) {
+      result += value[i++];
+      continue;
+    }
+    if (value.startsWith('<!--', i)) {
+      const end = value.indexOf('-->', i + 4);
+      i = end < 0 ? value.length : end + 3;
+      continue;
+    }
+    let quote = '',
+      j = i + 1;
+    for (; j < value.length; j++) {
+      const char = value[j];
+      if (quote) {
+        if (char === quote) quote = '';
+      } else if (char === '"' || char === "'") quote = char;
+      else if (char === '>') break;
+    }
+    const tag = value
+      .slice(i + 1, j)
+      .match(/^([A-Za-z]+)/)?.[1]
+      ?.toLowerCase();
+    const selfClosing = value[j - 1] === '/';
+    i = j + 1;
+    if ((tag === 'script' || tag === 'style') && !selfClosing) {
+      const close = new RegExp('</' + tag + '[^>]*>', 'gi');
+      close.lastIndex = i;
+      const match = close.exec(value);
+      i = match ? match.index + match[0].length : value.length;
+    }
+  }
+  return result.replace(/&(amp|lt|gt|quot|#39|apos|nbsp);/g, (_, name: string) => HTML_ENTITIES[name]);
+}
+/** Lowercase words joined by hyphens; splits camelCase and keeps Unicode letters (unlike slugify, which strips accents). */
+export function kebabCase(value: string | null | undefined): string {
+  if (typeof value !== 'string' || value.length > 10_000) return '';
+  return (value.match(WORD_PARTS) ?? [])
+    .map(part => part.toLocaleLowerCase('en-US'))
+    .join('-');
+}
