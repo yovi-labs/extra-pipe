@@ -20,6 +20,7 @@
     "@angular/platform-server": "^22.2.6",
     "@angular/router": "^22.2.6",
     "@angular/ssr": "^22.2.6",
+    "@fontsource-variable/outfit": "^5.3.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

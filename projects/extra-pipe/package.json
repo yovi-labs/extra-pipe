@@ -1,11 +1,15 @@
 {
   "name": "extra-pipe",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "homepage": "https://extra-pipe.netlify.app/",
   "author": {
     "name": "Anas Masti",
     "email": "anasmasti@hotmail.com",
     "url": "https://anasmasti.com/"
+  },
+  "funding": {
+    "type": "ko-fi",
+    "url": "https://ko-fi.com/yovilabs"
   },
   "repository": {
     "type": "git",

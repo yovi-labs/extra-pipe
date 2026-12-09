@@ -1,31 +1,26 @@
 .site-header nav {
   display: flex;
-  gap: 24px;
+  gap: 4px;
   align-items: center;
 }
 .site-header nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
   color: var(--muted);
   font-weight: 600;
   text-decoration: none;
+  transition: color 160ms, background-color 160ms;
+}
+.site-header nav a:hover {
+  color: var(--ink);
+  background: #ffffff0f;
 }
 .site-header nav a.active {
-  color: var(--accent);
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-}
-.brand {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.brand small {
-  display: block;
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 500;
+  color: var(--ink);
+  background: #ffffff14;
 }
 .brand img {
   flex: none;
@@ -45,7 +40,7 @@
   min-height: 52px;
   padding: 12px 24px;
   border: 1px solid var(--accent);
-  border-radius: 12px;
+  border-radius: 999px;
   font-size: 16px;
   line-height: 1.25;
   font-weight: 650;
@@ -57,16 +52,18 @@ button svg {
 }
 .button.primary {
   background: var(--brand-gradient);
-  color: #fff;
+  border-color: transparent;
+  color: #1a0b14;
   box-shadow:
-    inset 0 1px 0 #ffffff18,
-    0 4px 16px #8b20ca24;
+    inset 0 1px 0 #ffffff55,
+    0 6px 28px #ff5fa233;
 }
 .button.secondary {
-  background: var(--surface);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    var(--brand-gradient) border-box;
   color: var(--ink);
-  border-color: var(--control-border);
-  box-shadow: inset 0 1px 0 #ffffff0a;
+  border-color: transparent;
 }
 .button.ghost {
   background: transparent;
@@ -78,20 +75,19 @@ button svg {
 }
 .button.primary:is(:hover, :focus-visible) {
   box-shadow:
-    inset 0 1px 0 #ffffff18,
-    0 6px 24px #8b20ca38;
+    inset 0 1px 0 #ffffff55,
+    0 8px 36px #ff5fa255;
 }
 .button.secondary:is(:hover, :focus-visible) {
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  background:
+    linear-gradient(var(--accent-soft), var(--accent-soft)) padding-box,
+    var(--brand-gradient) border-box;
 }
 .button.ghost:is(:hover, :focus-visible) {
   background: var(--accent-soft);
 }
 .button.primary:active {
-  box-shadow:
-    inset 0 1px 0 #ffffff18,
-    0 2px 8px #8b20ca24;
+  box-shadow: 0 2px 10px #ff5fa233;
 }
 .muted {
   color: var(--muted);
@@ -240,12 +236,13 @@ textarea::placeholder {
 .catalog-card {
   display: flex;
   flex-direction: column;
-  background: var(--surface);
+  background: linear-gradient(180deg, var(--surface-raised), var(--surface));
   color: var(--ink);
   padding: 24px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 20px;
   text-decoration: none;
+  transition: border-color 200ms;
 }
 .catalog-card:hover {
   border-color: var(--accent);
@@ -310,7 +307,9 @@ dd {
   min-height: 44px;
 }
 .site-footer {
+  border-top: 1px solid var(--line);
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 32px;
   font-size: 13px;
@@ -341,12 +340,6 @@ dd {
   }
   .site-header nav {
     gap: 16px;
-  }
-  .brand {
-    font-size: 18px;
-  }
-  .brand small {
-    display: none;
   }
   .panel {
     padding: 20px;

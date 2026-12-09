@@ -60,6 +60,10 @@ Pipes never throw on unexpected input: they return an empty result (`[]`, `""` o
 - Metric pipes (`sumBy`, `averageBy`, `minBy`, `maxBy`, `extentBy`, `summarizeBy`, `percentileBy`, `weightedAverageBy`) return `null` when any row has a non-finite value. Pass `{ skipInvalid: true }` as the last argument to ignore such rows instead: `items | sumBy: total : { skipInvalid: true }`.
 - All pipes are pure. Mutating an array in place (`items.push(x)`) does not re-run them; replace the reference (`items = [...items, x]`) when the data changes.
 
+## Support
+
+Extra Pipe is free and MIT licensed. If it saves you time, you can support its development on [Ko-fi](https://ko-fi.com/yovilabs). Thank you.
+
 ## License
 
 MIT
