@@ -1,48 +1,18 @@
+<div align="center">
+
 # Extra Pipe
+
+**100+ standalone Angular pipes, ready to import.**
+
+Text, collections, objects, metrics, numbers, dates and localization for Angular 20–22. Every pipe is pure and typed.
 
 [![npm version](https://img.shields.io/npm/v/extra-pipe.svg)](https://www.npmjs.com/package/extra-pipe)
 [![Angular 20–22](https://img.shields.io/badge/Angular-20%E2%80%9322-DD0031)](https://extra-pipe.netlify.app/)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Documentation & playground](https://extra-pipe.netlify.app/) · [npm package](https://www.npmjs.com/package/extra-pipe) · [Releases](https://github.com/yovi-labs/extra-pipe/releases) · [Migration guide](docs/MIGRATION-2.0.md)**
+[Docs & playground](https://extra-pipe.netlify.app/) · [npm](https://www.npmjs.com/package/extra-pipe) · [Releases](https://github.com/yovi-labs/extra-pipe/releases) · [Migration guide](docs/MIGRATION-2.0.md)
 
-A focused collection of standalone Angular 20–22 pipes for presentation, localization, text, and template-friendly data display. Every pipe is exported from `extra-pipe` and can be imported directly into a standalone component.
-
-## Extra Pipe 2.1: 100+ standalone Angular pipes
-
-**113 canonical pipes**, available on [npm as `extra-pipe@2.1.0`](https://www.npmjs.com/package/extra-pipe/v/2.1.0), with no package compatibility aliases. Explore the [live documentation and playground](https://extra-pipe.netlify.app/) for examples, recipes and API contracts. MIT licensed.
-
-| Added in 2.0                  | Count | Contracts and examples                           |
-| ----------------------------- | ----: | ------------------------------------------------ |
-| Text and content              |    12 | [Text](docs/pipes/text-toolbox.md)               |
-| Immutable collections         |    17 | [Collections](docs/pipes/collections-toolbox.md) |
-| Own-property object utilities |     8 | [Objects](docs/pipes/objects-toolbox.md)         |
-| Dashboard metrics             |    12 | [Metrics](docs/pipes/metrics-toolbox.md)         |
-| Numbers and localization      |     8 | [Numbers](docs/pipes/numbers-toolbox.md)         |
-| Explicit UTC calendars        |    10 | [Dates](docs/pipes/dates-toolbox.md)             |
-
-### New in 2.1
-
-Twelve new pure standalone pipes, each with a typed function, tests and a live example:
-
-| Domain      | Pipes                                                                   |
-| ----------- | ----------------------------------------------------------------------- |
-| Collections | `findBy`, `someBy`, `everyBy`                                           |
-| Text        | `camelCase`, `kebabCase`, `stripHtml` (display helper, not a sanitizer) |
-| Dates       | `age`, `isToday`, `addDays` (caller-controlled reference time)          |
-| Objects     | `isEmpty`                                                               |
-| Numbers     | `zeroPad`, `signedNumber`                                               |
-
-Collection and metric pipes also accept class instances as rows, metric pipes take an optional `{ skipInvalid: true }`, and development builds log a one-time `[extra-pipe]` warning when a pipe returns an empty result. See the [changelog](CHANGELOG.md) for details.
-
-Each 2.0 addition exports a pure standalone adapter and a reusable typed function
-with the same name as its selector. Read the [shared contracts](docs/PIPE-101-CONTRACTS.md)
-for invalid values, Unicode, locale defaults, equality, bounds, rounding and UTC
-behavior. Expensive reports should be precomputed outside templates.
-The [expanded API reference](docs/API-101.md) includes exact signatures and caveats for all 67 additions.
-Run `npm run check:inventory` after building to verify the exported and documented
-catalogue against the packed declarations; aliases and functions never inflate
-the count.
+</div>
 
 ## Install
 
@@ -52,7 +22,7 @@ npm install extra-pipe
 
 Extra Pipe 2.0 supports Angular 20 through 22 (`>=20.0.0 <23.0.0`). The library uses Angular 20 partial compilation; the runnable documentation/playground in `projects/test-app` uses an isolated Angular 22 toolchain and a packed local library. Angular 17–19 are no longer supported.
 
-## Use a pipe in a standalone component
+## Quick start
 
 ```ts
 import { Component } from '@angular/core';
@@ -74,7 +44,46 @@ export class ProductSummaryComponent {
 
 Standalone pipes belong in a component's `imports` array, not an NgModule's `declarations` array.
 
-## Expanded pipe catalogue
+## What's inside
+
+**113 canonical pipes** in `extra-pipe@2.1.0`. The 2.0 toolboxes:
+
+| Added in 2.0                  | Count | Contracts and examples                           |
+| ----------------------------- | ----: | ------------------------------------------------ |
+| Text and content              |    12 | [Text](docs/pipes/text-toolbox.md)               |
+| Immutable collections         |    17 | [Collections](docs/pipes/collections-toolbox.md) |
+| Own-property object utilities |     8 | [Objects](docs/pipes/objects-toolbox.md)         |
+| Dashboard metrics             |    12 | [Metrics](docs/pipes/metrics-toolbox.md)         |
+| Numbers and localization      |     8 | [Numbers](docs/pipes/numbers-toolbox.md)         |
+| Explicit UTC calendars        |    10 | [Dates](docs/pipes/dates-toolbox.md)             |
+
+Each 2.0 addition exports a pure standalone adapter and a reusable typed function
+with the same name as its selector. Read the [shared contracts](docs/PIPE-101-CONTRACTS.md)
+for invalid values, Unicode, locale defaults, equality, bounds, rounding and UTC
+behavior. Expensive reports should be precomputed outside templates.
+The [expanded API reference](docs/API-101.md) includes exact signatures and caveats for all 67 additions.
+Run `npm run check:inventory` after building to verify the exported and documented
+catalogue against the packed declarations; aliases and functions never inflate
+the count.
+
+## New in 2.1
+
+Twelve new pure standalone pipes, each with a typed function, tests and a live example:
+
+| Domain      | Pipes                                                                   |
+| ----------- | ----------------------------------------------------------------------- |
+| Collections | `findBy`, `someBy`, `everyBy`                                           |
+| Text        | `camelCase`, `kebabCase`, `stripHtml` (display helper, not a sanitizer) |
+| Dates       | `age`, `isToday`, `addDays` (caller-controlled reference time)          |
+| Objects     | `isEmpty`                                                               |
+| Numbers     | `zeroPad`, `signedNumber`                                               |
+
+Collection and metric pipes also accept class instances as rows, metric pipes take an optional `{ skipInvalid: true }`, and development builds log a one-time `[extra-pipe]` warning when a pipe returns an empty result. See the [changelog](CHANGELOG.md) for details.
+
+## Pipe reference
+
+<details>
+<summary><b>Localization, display and collection pipes</b></summary>
 
 The first expansion added eleven APIs; the subsequent domain expansion brings the
 published catalogue to 113 canonical pipes.
@@ -94,7 +103,10 @@ The new runtime Unicode fallback is MIT licensed; Angular peers are >=20 <23.
 Explore the [live examples](https://extra-pipe.netlify.app/) or read the
 [GitHub release notes](https://github.com/yovi-labs/extra-pipe/releases/tag/v2.1.0).
 
-## New display and i18n pipes
+</details>
+
+<details>
+<summary><b>Display and i18n pipes</b></summary>
 
 All pipes in this section are pure and return an empty string for nullish or invalid input. The three formatting pipes use injected `LOCALE_ID` with an optional locale override; text-only pipes have no locale parameter.
 
@@ -107,7 +119,10 @@ All pipes in this section are pure and return an empty string for nullish or inv
 | `initials`       | `{{ fullName \| initials: 2: '—' }}`                  | Whitespace-separated name; first grapheme from up to the requested word count.                                                                                   |
 | `mask`           | `{{ cardNumber \| mask: 0: 4: '•' }}`                 | String only; leaves the requested prefix and suffix visible and masks the middle.                                                                                |
 
-## Existing pipes
+</details>
+
+<details>
+<summary><b>Core pipes</b></summary>
 
 The table uses the corrected 2.0 selectors. Superseded selectors and aliases are
 removed; see the migration guide before upgrading from 1.x.
@@ -134,6 +149,8 @@ removed; see the migration guide before upgrading from 1.x.
 
 All pipes are pure. Replace collection references when changing data;
 do not expect in-place mutations to refresh pure pipes.
+
+</details>
 
 ## Breaking 2.0 migration
 
