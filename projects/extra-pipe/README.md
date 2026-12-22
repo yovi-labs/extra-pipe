@@ -55,7 +55,7 @@ inputs and pure pipes require replacement references when data changes.
 
 ## Empty results, diagnostics and data changes
 
-Pipes never throw on unexpected input: they return an empty result (`[]`, `""` or `null`). A `null`/`undefined` input (for example before an `async` pipe emits) is silent. Any other invalid input logs a one-time `[extra-pipe] ...` warning in development builds only; it is removed from production builds.
+Pipes never throw on unexpected input: they return an empty result (`[]`, `""`, `null` or `false`). A `null`/`undefined` input (for example before an `async` pipe emits) is silent. Any other invalid input logs a one-time `[extra-pipe] ...` warning in development builds only; it is removed from production builds. The 1,000 pipes in the [generated list](https://github.com/yovi-labs/extra-pipe/blob/develop/docs/API-1000.md) return the empty result without a warning.
 
 - Collection and metric pipes read **own data fields** of plain objects and class instances. Getters and inherited members are never invoked, and `mergeBy` accepts plain objects only because it rebuilds rows.
 - Metric pipes (`sumBy`, `averageBy`, `minBy`, `maxBy`, `extentBy`, `summarizeBy`, `percentileBy`, `weightedAverageBy`) return `null` when any row has a non-finite value. Pass `{ skipInvalid: true }` as the last argument to ignore such rows instead: `items | sumBy: total : { skipInvalid: true }`.

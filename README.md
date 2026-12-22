@@ -10,7 +10,7 @@ A focused collection of standalone Angular 20–22 pipes for presentation, local
 
 ## Extra Pipe 2.1: 100+ standalone Angular pipes
 
-**113 canonical pipes**, available on [npm as `extra-pipe@2.1.0`](https://www.npmjs.com/package/extra-pipe/v/2.1.0), with no package compatibility aliases. Explore the [live documentation and playground](https://extra-pipe.netlify.app/) for examples, recipes and API contracts. MIT licensed.
+**113 canonical pipes**, available on [npm as `extra-pipe@2.1.1`](https://www.npmjs.com/package/extra-pipe/v/2.1.1), with no package compatibility aliases. Explore the [live documentation and playground](https://extra-pipe.netlify.app/) for examples, recipes and API contracts. MIT licensed.
 
 | Added in 2.0                  | Count | Contracts and examples                           |
 | ----------------------------- | ----: | ------------------------------------------------ |
