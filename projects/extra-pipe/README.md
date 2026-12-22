@@ -48,6 +48,8 @@ byteSize, truncateMiddle, slugify, groupBy, orderBy and uniqueBy. Their typed fu
 exported. Superseded selectors/classes are removed in 2.0; collections are readonly
 inputs and pure pipes require replacement references when data changes.
 
+**New in 2.2:** 1,000 more pipes in thirteen new domains.
+
 **New in 2.1:** `findBy`, `someBy`, `everyBy`, `camelCase`, `kebabCase`, `stripHtml`, `age`, `isToday`, `addDays`, `isEmpty`, `zeroPad` and `signedNumber`.
 
 [Review 2.0 migration notes](https://github.com/yovi-labs/extra-pipe/blob/develop/docs/MIGRATION-2.0.md)
