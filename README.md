@@ -10,7 +10,7 @@ A focused collection of standalone Angular 20–22 pipes for presentation, local
 
 ## Extra Pipe 2.1: 100+ standalone Angular pipes
 
-**113 canonical pipes**, available on [npm as `extra-pipe@2.1.0`](https://www.npmjs.com/package/extra-pipe/v/2.1.0), with no package compatibility aliases. Explore the [live documentation and playground](https://extra-pipe.netlify.app/) for examples, recipes and API contracts. MIT licensed.
+**113 canonical pipes**, available on [npm as `extra-pipe@2.1.1`](https://www.npmjs.com/package/extra-pipe/v/2.1.1), with no package compatibility aliases. Explore the [live documentation and playground](https://extra-pipe.netlify.app/) for examples, recipes and API contracts. MIT licensed.
 
 | Added in 2.0                  | Count | Contracts and examples                           |
 | ----------------------------- | ----: | ------------------------------------------------ |
@@ -20,6 +20,30 @@ A focused collection of standalone Angular 20–22 pipes for presentation, local
 | Dashboard metrics             |    12 | [Metrics](docs/pipes/metrics-toolbox.md)         |
 | Numbers and localization      |     8 | [Numbers](docs/pipes/numbers-toolbox.md)         |
 | Explicit UTC calendars        |    10 | [Dates](docs/pipes/dates-toolbox.md)             |
+
+### Next release: 1,000 more pipes
+
+The development branch grows the catalogue from 113 to **1,113 pipes**. These are not on npm yet. About half are single-purpose unit converters; the rest are spread across twelve domains.
+
+| Domain                | Pipes | Examples                                                           |
+| --------------------- | ----: | ------------------------------------------------------------------ |
+| Units                 |   512 | `milesToKilometers`, `celsiusToFahrenheit`, `mebibytesToMegabytes` |
+| Text                  |    78 | `headlineCase`, `extractLinks`, `maskEmail`                        |
+| Dates                 |    55 | `addMonths`, `monthGrid`, `countdownTo`                            |
+| Statistics            |    53 | `medianOf`, `trendLine`, `wholePercentages`                        |
+| Math                  |    52 | `roundHalfEven`, `rescale`, `primeFactors`                         |
+| Format checks         |    50 | `isIban`, `isIsbn`, `isIpv6`                                       |
+| Web and encoding      |    43 | `withoutTracking`, `csvRow`, `stripMarkdown`                       |
+| Number formats        |    37 | `romanNumeral`, `secondsToClock`, `sparkline`                      |
+| Finance               |    35 | `loanPayment`, `splitAmount`, `addTax`                             |
+| Lists                 |    33 | `topBy`, `pageWindow`, `compactRanges`                             |
+| Colors                |    21 | `contrastRatio`, `mixColors`, `readableTextColor`                  |
+| Science and geography |    19 | `distanceTo`, `compassPoint`, `windChill`                          |
+| Records               |    12 | `lookupLabel`, `changedKeys`, `toQueryString`                      |
+
+Every pipe is pure, standalone and tree-shakable, with a typed function of the same name. Missing or invalid input gives an empty result instead of an error. The full list with examples is in the [API reference](docs/API-1000.md).
+
+Format checks and clinical, financial and weather figures are display helpers, not validation, advice or a security boundary.
 
 ### New in 2.1
 

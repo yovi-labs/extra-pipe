@@ -1,4 +1,5 @@
 import { PIPE_DOCS, standaloneCode, templateCode } from '../../data/pipe-catalog';
+import { EXAMPLES_BY_SELECTOR } from '../../data/pipe-examples';
 import { PIPE_ADAPTERS } from './pipe-adapters';
 import { evaluateInput, SAMPLES } from './pipe-runner';
 const EXPECTED: Readonly<Record<string, unknown>> = {
@@ -225,8 +226,8 @@ const EXPECTED: Readonly<Record<string, unknown>> = {
 };
 describe('67 expansion examples', () => {
   it('keeps samples, docs and explicit adapters aligned', () => {
-    expect(Object.keys(SAMPLES).length).toBe(113);
-    expect(PIPE_ADAPTERS.size).toBe(113);
+    expect(Object.keys(SAMPLES).length).toBe(1113);
+    expect(PIPE_ADAPTERS.size).toBe(1113);
     Object.keys(EXPECTED).forEach((selector) => {
       const fn = PIPE_ADAPTERS.get(selector)!;
       const sample = SAMPLES[selector];
@@ -237,6 +238,16 @@ describe('67 expansion examples', () => {
           result instanceof Map ? Array.from(result.entries()) : JSON.parse(JSON.stringify(result)),
         ).toEqual(EXPECTED[selector]);
       else expect((result as unknown[]).length).toBeGreaterThan(0);
+    });
+  });
+  it('runs every generated example through its adapter', () => {
+    const generated = PIPE_DOCS.filter((pipe) => pipe.contract.startsWith('Signature: '));
+    expect(generated.length).toBe(1000);
+    generated.forEach((pipe) => {
+      const { sample } = EXAMPLES_BY_SELECTOR.get(pipe.selector)!;
+      const result = PIPE_ADAPTERS.get(pipe.selector)!(sample.input, sample.parameters, 'en-US');
+      const output = typeof result === 'string' ? result : JSON.stringify(result);
+      expect(output, pipe.selector).toBe(pipe.output);
     });
   });
   it('renders maps and imports structured-output pipes correctly', () => {

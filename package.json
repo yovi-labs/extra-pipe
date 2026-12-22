@@ -21,6 +21,8 @@
     "check:compat": "node scripts/check-angular-consumer.mjs",
     "check:package": "node scripts/verify-package.mjs",
     "check:inventory": "node scripts/verify-inventory.mjs --packed",
+    "generate:pipes": "node scripts/generate-pipes.mjs",
+    "check:generated": "node scripts/generate-pipes.mjs --check",
     "check:examples": "node scripts/generate-example-components.mjs",
     "check:architecture": "node scripts/verify-architecture.mjs",
     "check:coverage": "node scripts/verify-coverage.mjs",
@@ -81,7 +83,8 @@
   },
   "overrides": {
     "@angular/build": {
-      "piscina": "5.3.2"
+      "piscina": "5.3.2",
+      "vite": "7.3.8"
     },
     "tar": "^8.1.5"
   }
