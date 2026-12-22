@@ -34,9 +34,9 @@ Pipes are standalone and belong in a component's `imports` array. Extra Pipe 2.0
 
 These display pipes are pure and return an empty string for invalid input. The formatting pipes use Angular's `LOCALE_ID`; text pipes are grapheme-safe without a locale parameter. The complete API reference, compatibility notes, and runnable demo instructions are in the [repository README](https://github.com/yovi-labs/extra-pipe#readme).
 
-## Extra Pipe 2.1
+## The catalogue
 
-The catalogue has **113 canonical standalone pipes** (100+), without compatibility pipe aliases. Version 2.0 added 12 text, 17 collection, eight
+**1,113 canonical standalone pipes**, without compatibility pipe aliases. The newest 1,000 cover unit conversion, text, dates, statistics, math, format checks, web and encoding, number formats, finance, lists, colors, science and records. See the [full list with examples](https://github.com/yovi-labs/extra-pipe/blob/develop/docs/API-1000.md). Version 2.0 added 12 text, 17 collection, eight
 object, 12 metric, eight number/localization and ten UTC calendar pipes on top
 of the previous 34. Each selector has a pure adapter, typed helper, documented
 invalid contract and frozen-input tests. See the repository's shared

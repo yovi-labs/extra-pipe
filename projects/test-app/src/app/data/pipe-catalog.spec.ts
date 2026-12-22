@@ -10,10 +10,10 @@ describe('pipe catalog', () => {
       ),
     );
   });
-  it('has 113 distinct canonical pipes without package compatibility aliases', () => {
-    expect(PIPE_DOCS.length).toBe(113);
-    expect(new Set(PIPE_DOCS.map((item) => item.selector)).size).toBe(113);
-    expect(EXAMPLES_BY_SELECTOR.size).toBe(113);
+  it('has 1113 distinct canonical pipes without package compatibility aliases', () => {
+    expect(PIPE_DOCS.length).toBe(1113);
+    expect(new Set(PIPE_DOCS.map((item) => item.selector)).size).toBe(1113);
+    expect(EXAMPLES_BY_SELECTOR.size).toBe(1113);
     expect(PIPE_DOCS.every((pipe) => pipe.pure)).toBe(true);
     PIPE_EXAMPLES.forEach((example) => {
       expect(example.sample.parameters.length).toBeLessThanOrEqual(example.parameterNames.length);

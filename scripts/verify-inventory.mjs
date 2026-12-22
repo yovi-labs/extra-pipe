@@ -100,7 +100,7 @@ assert.equal(
   'Duplicate selector'
 );
 const canonical = pipes.filter(p => !aliasNames.has(p.selector));
-assert.equal(canonical.length, 113, 'Canonical pipe count');
+assert.equal(canonical.length, 1113, 'Canonical pipe count');
 assert.equal(
   aliases.length,
   0,
@@ -108,7 +108,7 @@ assert.equal(
 );
 assert.ok(
   canonical.every(pipe => pipe.pure),
-  'All 113 canonical pipes must be pure'
+  'All 1113 canonical pipes must be pure'
 );
 const docs = [
   'collections',
@@ -118,6 +118,19 @@ const docs = [
   'numbers',
   'objects',
   'text',
+  'calendar',
+  'checks',
+  'colors',
+  'finance',
+  'formats',
+  'lists',
+  'math',
+  'records',
+  'science',
+  'statistics',
+  'strings',
+  'units',
+  'web',
 ]
   .flatMap(file =>
     arrayObjects(
@@ -129,8 +142,8 @@ const docs = [
     selector: text(property(o, 'selector')),
     className: text(property(o, 'className')),
   }));
-assert.equal(docs.length, 113);
-assert.equal(new Set(docs.map(d => d.selector)).size, 113);
+assert.equal(docs.length, 1113);
+assert.equal(new Set(docs.map(d => d.selector)).size, 1113);
 for (const pipe of canonical)
   assert.ok(
     docs.some(
@@ -190,7 +203,7 @@ writeFileSync(
   )
 );
 console.log(
-  'PASS: 113 canonical standalone pipes, no compatibility aliases, 67 new public functions, aligned documentation' +
+  'PASS: 1113 canonical standalone pipes, no compatibility aliases, 67 new public functions, aligned documentation' +
     (process.argv.includes('--packed') ? ' and packed declarations' : '') +
     '.'
 );
