@@ -56,7 +56,10 @@ export class PipeDetail {
   private readonly seo = inject(SiteSeo);
   private readonly params = toSignal(inject(ActivatedRoute).paramMap);
   protected readonly pipe = computed(() =>
-    PIPE_DOCS.find((item) => item.selector === this.params()?.get('selector')),
+    // Netlify redirects /pipes/splitAmount to /pipes/splitamount/, so ignore case.
+    PIPE_DOCS.find(
+      (item) => item.selector.toLowerCase() === this.params()?.get('selector')?.toLowerCase(),
+    ),
   );
   protected readonly componentCode = computed(() =>
     this.pipe() ? standaloneCode(this.pipe()!) : '',

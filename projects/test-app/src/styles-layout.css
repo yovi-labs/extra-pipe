@@ -234,6 +234,9 @@ textarea::placeholder {
   margin-top: 24px;
 }
 .catalog-card {
+  /* Skip layout and paint for off-screen cards; the catalogue lists over a thousand. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 180px;
   display: flex;
   flex-direction: column;
   background: linear-gradient(180deg, var(--surface-raised), var(--surface));

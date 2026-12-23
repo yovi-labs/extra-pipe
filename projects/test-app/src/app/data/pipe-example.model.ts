@@ -1,5 +1,17 @@
 export type PipeCategory =
-  'Text' | 'Numbers' | 'Dates' | 'Localization' | 'Collections' | 'Utilities';
+  | 'Text'
+  | 'Numbers'
+  | 'Dates'
+  | 'Localization'
+  | 'Collections'
+  | 'Utilities'
+  | 'Units'
+  | 'Finance'
+  | 'Statistics'
+  | 'Checks'
+  | 'Web'
+  | 'Colors'
+  | 'Science';
 export interface PipeDoc {
   readonly selector: string;
   readonly className: string;

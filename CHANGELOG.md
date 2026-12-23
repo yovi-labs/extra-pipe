@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.0 — 2026-12-22
+
+- Add 1,000 pure standalone pipes and typed functions (catalogue grows from 113 to 1,113) in thirteen new domains: units (512), strings (78), calendar (55), statistics (53), math (52), checks (50), web (43), formats (37), finance (35), lists (33), colors (21), science (19) and records (12). See `docs/API-1000.md`.
+- New pipes return an empty result for missing or invalid input and parameters. They do not log development warnings. Text input is limited to 20,000 characters.
+- Generate pipe classes, specs, website examples, playground adapters and the API reference from documented functions with `npm run generate:pipes`; `npm run check:generated` detects out-of-date files.
+- Add seven website categories and skip rendering work for off-screen catalogue cards.
+
 ## 2.1.1 — 2026-12-09
 
 - Update the package README for 2.1 (113 pipes, the 12 new pipes, current links). No runtime or API changes.

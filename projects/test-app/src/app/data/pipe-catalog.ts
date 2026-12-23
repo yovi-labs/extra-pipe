@@ -11,8 +11,15 @@ export const CATEGORIES: readonly PipeCategory[] = [
   'Localization',
   'Collections',
   'Utilities',
+  'Units',
+  'Finance',
+  'Statistics',
+  'Checks',
+  'Web',
+  'Colors',
+  'Science',
 ];
-// Normalize stable catalog data once, not for all 101 entries on every keystroke.
+// Normalize stable catalog data once, not for every entry on every keystroke.
 const SEARCH_INDEX = PIPE_DOCS.map((pipe) => ({
   pipe,
   text: [

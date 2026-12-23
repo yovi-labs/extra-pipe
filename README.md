@@ -2,7 +2,7 @@
 
 # Extra Pipe
 
-**100+ standalone Angular pipes, ready to import.**
+**1,100+ standalone Angular pipes, ready to import.**
 
 Text, collections, objects, metrics, numbers, dates and localization for Angular 20–22. Every pipe is pure and typed.
 
@@ -46,7 +46,7 @@ Standalone pipes belong in a component's `imports` array, not an NgModule's `dec
 
 ## What's inside
 
-**113 canonical pipes** in `extra-pipe@2.1.0`. The 2.0 toolboxes:
+**1,113 canonical pipes** in `extra-pipe@2.2.0`. The 2.0 toolboxes:
 
 | Added in 2.0                  | Count | Contracts and examples                           |
 | ----------------------------- | ----: | ------------------------------------------------ |
@@ -65,6 +65,30 @@ The [expanded API reference](docs/API-101.md) includes exact signatures and cave
 Run `npm run check:inventory` after building to verify the exported and documented
 catalogue against the packed declarations; aliases and functions never inflate
 the count.
+
+## New in 2.2: 1,000 more pipes
+
+Version 2.2 grows the catalogue from 113 to **1,113 pipes**. About half are single-purpose unit converters; the rest are spread across twelve domains.
+
+| Domain                | Pipes | Examples                                                           |
+| --------------------- | ----: | ------------------------------------------------------------------ |
+| Units                 |   512 | `milesToKilometers`, `celsiusToFahrenheit`, `mebibytesToMegabytes` |
+| Text                  |    78 | `headlineCase`, `extractLinks`, `maskEmail`                        |
+| Dates                 |    55 | `addMonths`, `monthGrid`, `countdownTo`                            |
+| Statistics            |    53 | `medianOf`, `trendLine`, `wholePercentages`                        |
+| Math                  |    52 | `roundHalfEven`, `rescale`, `primeFactors`                         |
+| Format checks         |    50 | `isIban`, `isIsbn`, `isIpv6`                                       |
+| Web and encoding      |    43 | `withoutTracking`, `csvRow`, `stripMarkdown`                       |
+| Number formats        |    37 | `romanNumeral`, `secondsToClock`, `sparkline`                      |
+| Finance               |    35 | `loanPayment`, `splitAmount`, `addTax`                             |
+| Lists                 |    33 | `topBy`, `pageWindow`, `compactRanges`                             |
+| Colors                |    21 | `contrastRatio`, `mixColors`, `readableTextColor`                  |
+| Science and geography |    19 | `distanceTo`, `compassPoint`, `windChill`                          |
+| Records               |    12 | `lookupLabel`, `changedKeys`, `toQueryString`                      |
+
+Every pipe is pure, standalone and tree-shakable, with a typed function of the same name. Missing or invalid input gives an empty result instead of an error. The full list with examples is in the [API reference](docs/API-1000.md).
+
+Format checks and clinical, financial and weather figures are display helpers, not validation, advice or a security boundary.
 
 ## New in 2.1
 
@@ -86,7 +110,7 @@ Collection and metric pipes also accept class instances as rows, metric pipes ta
 <summary><b>Localization, display and collection pipes</b></summary>
 
 The first expansion added eleven APIs; the subsequent domain expansion brings the
-published catalogue to 113 canonical pipes.
+catalogue to 113 canonical pipes in 2.1.
 
 - Localization: listFormat (readable lists), formatUnit (Intl units), displayName
   (localized language/region names), dateRange and numberRange.

@@ -14,6 +14,19 @@ for (const domain of [
   'metrics',
   'numbers',
   'dates',
+  'calendar',
+  'checks',
+  'colors',
+  'finance',
+  'formats',
+  'lists',
+  'math',
+  'records',
+  'science',
+  'statistics',
+  'strings',
+  'units',
+  'web',
 ]) {
   const entry = Object.entries(summary).find(([file]) =>
     file
