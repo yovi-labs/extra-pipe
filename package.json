@@ -1,6 +1,6 @@
 {
   "name": "extra-pipe",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "scripts": {
     "ng": "ng",
     "start": "npm run start:website",
@@ -83,6 +83,7 @@
   },
   "overrides": {
     "@angular/build": {
+      "beasties": "0.5.7",
       "piscina": "5.3.2",
       "vite": "7.3.8"
     },

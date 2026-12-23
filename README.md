@@ -8,9 +8,9 @@
 
 A focused collection of standalone Angular 20–22 pipes for presentation, localization, text, and template-friendly data display. Every pipe is exported from `extra-pipe` and can be imported directly into a standalone component.
 
-## Extra Pipe 2.1: 100+ standalone Angular pipes
+## Extra Pipe 2.2: 1,100+ standalone Angular pipes
 
-**113 canonical pipes**, available on [npm as `extra-pipe@2.1.1`](https://www.npmjs.com/package/extra-pipe/v/2.1.1), with no package compatibility aliases. Explore the [live documentation and playground](https://extra-pipe.netlify.app/) for examples, recipes and API contracts. MIT licensed.
+**1,113 canonical pipes**, available on [npm as `extra-pipe@2.2.0`](https://www.npmjs.com/package/extra-pipe/v/2.2.0), with no package compatibility aliases. Explore the [live documentation and playground](https://extra-pipe.netlify.app/) for examples, recipes and API contracts. MIT licensed.
 
 | Added in 2.0                  | Count | Contracts and examples                           |
 | ----------------------------- | ----: | ------------------------------------------------ |
@@ -21,9 +21,9 @@ A focused collection of standalone Angular 20–22 pipes for presentation, local
 | Numbers and localization      |     8 | [Numbers](docs/pipes/numbers-toolbox.md)         |
 | Explicit UTC calendars        |    10 | [Dates](docs/pipes/dates-toolbox.md)             |
 
-### Next release: 1,000 more pipes
+### New in 2.2: 1,000 more pipes
 
-The development branch grows the catalogue from 113 to **1,113 pipes**. These are not on npm yet. About half are single-purpose unit converters; the rest are spread across twelve domains.
+Version 2.2 grows the catalogue from 113 to **1,113 pipes**. About half are single-purpose unit converters; the rest are spread across twelve domains.
 
 | Domain                | Pipes | Examples                                                           |
 | --------------------- | ----: | ------------------------------------------------------------------ |
@@ -100,7 +100,7 @@ Standalone pipes belong in a component's `imports` array, not an NgModule's `dec
 
 ## Expanded pipe catalogue
 
-The first expansion added eleven APIs; the subsequent domain expansion brings the
+The first expansion added eleven APIs; the subsequent domain expansion brought the
 published catalogue to 113 canonical pipes.
 
 - Localization: listFormat (readable lists), formatUnit (Intl units), displayName
